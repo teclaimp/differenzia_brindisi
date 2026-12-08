@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Differenzia Brindisi - IC Santa Chiara Brindisi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Lexend (alta leggibilità per DSA) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome per icone chiare -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Impostazioni base DSA-friendly */
+        :root {
+            --bg-cream: #FAF9F5;
+            --text-dark: #0F172A;
+        }
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+        /* Modalità Testo Grande (A+) per DSA, smartphone e LIM */
+        html.large-text {
+            font-size: 19px;
+        }
+        body {
+            font-family: 'Lexend', 'Verdana', 'Arial', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            letter-spacing: 0.025em;
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Nascondi scrollbar su barre orizzontali mobile mantenendo lo scorrimento */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animazione leggera per modali e schede */
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-pop {
+            animation: popIn 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-0 selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- ========================================================= -->
+    <!-- HEADER FISSO SUPERIORE (Desktop Nav + Pulsante A+)        -->
+    <!-- ========================================================= -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <!-- Logo e Titolo -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="bg-amber-400 text-slate-950 w-11 h-11 rounded-2xl flex items-center justify-center text-xl font-extrabold shadow-sm shrink-0">
+                    <i class="fa-solid fa-recycle"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-wide text-white truncate">
+                        DIFFERENZIA <span class="text-amber-400">BRINDISI</span>
+                    </h1>
+                    <p class="text-xs text-slate-300 font-medium truncate">
+                        Progetto scolastico dell'IC Santa Chiara di Brindisi
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigazione Desktop (visibile da md in su) -->
+            <nav class="hidden md:flex items-center gap-1" aria-label="Menu principale desktop">
+                <button onclick="switchTab('riciclabolario')" data-tab="riciclabolario" class="nav-desktop-btn px-3 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5 bg-amber-400 text-slate-950">
+                    <i class="fa-solid fa-magnifying-glass"></i><span>Ricicla</span>
+                </button>
+                <button onclick="switchTab('compost')" data-tab="compost" class="nav-desktop-btn px-3 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700">
+                    <i class="fa-solid fa-seedling text-emerald-400"></i><span>Compost</span>
+                </button>
+                <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-desktop-btn px-3 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700">
+                    <i class="fa-solid fa-bolt text-amber-400"></i><span>Quiz</span>
+                </button>
+                <button onclick="switchTab('etichette')" data-tab="etichette" class="nav-desktop-btn px-3 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700">
+                    <i class="fa-solid fa-tags text-sky-400"></i><span>Etichette</span>
+                </button>
+                <button onclick="switchTab('info')" data-tab="info" class="nav-desktop-btn px-3 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700">
+                    <i class="fa-solid fa-calendar-days text-violet-400"></i><span>Casa &amp; CCR</span>
+                </button>
+            </nav>
+
+            <!-- Azioni rapide Header: Voce Auto + Portale Teknoservice + A+ -->
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="https://www.teknoserviceitalia.com/puglia/brindisi/brindisi/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-extrabold text-xs bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-xs" title="Apri il portale ufficiale Teknoservice Brindisi">
+                    <span>Portale Teknoservice</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                </a>
+                <!-- Pulsante Voce Automatica (lettura ad alta voce per DSA / accessibilità) -->
+                <button id="btn-auto-voice" onclick="toggleAutoVoice()" class="px-3 py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-slate-600 bg-slate-800 text-white hover:border-sky-400 transition-all shrink-0 flex items-center gap-1.5" aria-pressed="false" title="Attiva o disattiva la lettura automatica ad alta voce">
+                    <i id="auto-voice-icon" class="fa-solid fa-volume-xmark text-slate-300"></i>
+                    <span class="hidden xs:inline sm:inline">Voce</span>
+                </button>
+                <!-- Selettore Voce Italiana -->
+                <select id="voice-select" onchange="onVoiceSelectChange()" class="hidden lg:block max-w-[155px] px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 border-2 border-slate-600 focus:outline-none focus:border-sky-400 truncate" title="Scegli la voce italiana più naturale sul tuo dispositivo" aria-label="Scegli voce italiana">
+                    <option value="">Voce auto</option>
+                </select>
+                <!-- Pulsante A+ (Modalità Testo Grande per DSA / LIM) -->
+                <button id="btn-large-text" onclick="toggleLargeText()" class="px-3 py-2 rounded-xl font-extrabold text-sm border-2 border-slate-600 bg-slate-800 text-white hover:border-amber-400 transition-all shrink-0 flex items-center gap-1.5" aria-pressed="false" title="Attiva o disattiva la modalità Testo Grande">
+                    <span>A+</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- CONTENUTO PRINCIPALE                                      -->
+    <!-- ========================================================= -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-3 sm:px-4 pt-4 pb-8">
+
+        <!-- ===================================================== -->
+        <!-- SCHEDA 1: RICICLABOLARIO INTERATTIVO (DEFAULT ATTIVA) -->
+        <!-- ===================================================== -->
+        <section id="section-riciclabolario" class="space-y-4 animate-pop">
+            <!-- Box Ricerca + Microfono -->
+            <div class="bg-white p-4 sm:p-5 rounded-3xl shadow-xs border-2 border-slate-200 space-y-3.5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                            Dove si butta a Brindisi?
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            Scrivi un oggetto o tocca <strong>Parla</strong> per chiedere a voce.
+                        </p>
+                    </div>
+                    <!-- Selettore Ambito: Solo Scuola vs Tutto A-Z -->
+                    <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-2xl border border-slate-200 shrink-0">
+                        <button id="mode-scuola" onclick="setScope('scuola')" class="py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-white text-slate-900 shadow-xs">
+                            <span>🎒</span><span>Solo Scuola</span>
+                        </button>
+                        <button id="mode-tutto" onclick="setScope('tutto')" class="py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-2 text-slate-700 hover:text-slate-950">
+                            <span>📖</span><span>Tutto A–Z</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barra di ricerca + Pulsante Vocale -->
+                <div class="flex items-stretch gap-2">
+                    <div class="relative flex-grow">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                        <input
+                            type="text"
+                            id="search-input"
+                            oninput="handleSearch()"
+                            placeholder="Es. fazzoletto, brik succo, penna, fondi di caffè..."
+                            class="w-full pl-11 pr-11 py-3.5 rounded-2xl border-2 border-slate-300 bg-[#FAF9F5] focus:bg-white focus:border-blue-700 focus:outline-none text-base font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 transition-all"
+                            aria-label="Cerca un rifiuto"
+                        >
+                        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition" aria-label="Cancella ricerca">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <button id="voice-search-btn" onclick="toggleVoiceSearch()" class="px-4 sm:px-5 rounded-2xl bg-blue-700 hover:bg-blue-800 border-2 border-blue-800 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shrink-0 shadow-xs transition-all active:scale-95" title="Cerca con la voce">
+                        <i id="voice-search-icon" class="fa-solid fa-microphone text-lg"></i>
+                        <span id="voice-search-label">Parla</span>
+                    </button>
+                </div>
+
+                <!-- Barra stato microfono -->
+                <div id="voice-status-bar" class="hidden rounded-2xl border-2 px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2.5 bg-blue-50 border-blue-400 text-blue-950">
+                    <span id="voice-status-dot" class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping shrink-0"></span>
+                    <span id="voice-status-text">Sto ascoltando...</span>
+                </div>
+
+                <!-- Filtri per Contenitore (Pills orizzontali) -->
+                <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                    <!-- Popolato da buildCategoryPills() -->
+                </div>
+
+                <!-- Barra Alfabetica A-Z (Visibile quando si seleziona "Tutto A-Z") -->
+                <div id="alpha-bar" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-slate-100">
+                    <!-- Popolato da buildAlphaBar() -->
+                </div>
+            </div>
+
+            <!-- Intestazione Risultati + Reset Filtri -->
+            <div class="flex items-center justify-between gap-2 px-1">
+                <p id="results-count" class="text-xs sm:text-sm font-extrabold text-slate-600">
+                    Caricamento voci...
+                </p>
+                <button id="reset-filters-btn" onclick="resetAllFilters()" class="hidden text-xs font-extrabold text-blue-700 hover:text-blue-900 underline">
+                    Mostra tutto
+                </button>
+            </div>
+
+            <!-- Elenco Risultati -->
+            <div id="items-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <!-- Popolato da renderItems() -->
+            </div>
+
+            <!-- Stato "Nessun risultato trovato" + Segnalazione immediata -->
+            <div id="no-results" class="hidden bg-white p-6 sm:p-8 rounded-3xl border-2 border-slate-200 text-center space-y-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 text-3xl">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Nessun rifiuto trovato</h3>
+                    <p class="text-sm text-slate-600 max-w-md mx-auto">
+                        Prova a cercare con una parola più semplice (es. <em>"bottiglia"</em>, <em>"carta"</em>, <em>"caffè"</em>) oppure attiva <strong>Tutto A–Z</strong> per cercare nell'intero dizionario.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+                    <button onclick="resetAllFilters()" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm transition">
+                        <i class="fa-solid fa-rotate-left mr-1.5"></i>Azzera filtri e cerca ovunque
+                    </button>
+                    <button onclick="openFeedbackModal('Nessun risultato trovato')" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-flag"></i>
+                        <span>Segnala parola mancante</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SCHEDA 2: COMPOSTAGGIO DOMESTICO E SCOLASTICO         -->
+        <!-- ===================================================== -->
+        <section id="section-compost" class="hidden space-y-5 animate-pop text-left">
+            <!-- Riquadro in Evidenza: Tutorial PDF 3 Tavole su Google Drive -->
+            <div class="bg-emerald-900 text-white p-5 sm:p-6 rounded-3xl shadow-md border-2 border-emerald-600 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-3 py-1 rounded-lg">
+                            📐 Tutorial Costruttivo Illustrato (3 Tavole)
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">
+                            Come costruire una compostiera a scuola e a casa
+                        </h2>
+                        <p class="text-sm text-emerald-100 leading-relaxed">
+                            Scarica o stampa la nostra guida illustrata in 3 tavole: modelli fai-da-te (rete, pallet in legno, bidone), stratificazione umido/secco e raccolta dell'humus.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+                        <a href="https://drive.google.com/file/d/18qXMw9Hpf8FIE-7o5pnn7JDVZnd_HRSZ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+                            <i class="fa-solid fa-print text-base"></i>
+                            <span>Apri &amp; Stampa PDF</span>
+                        </a>
+                        <a href="https://drive.google.com/uc?export=download&id=18qXMw9Hpf8FIE-7o5pnn7JDVZnd_HRSZ" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-emerald-800 hover:bg-emerald-700 border-2 border-emerald-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-file-arrow-down text-base"></i>
+                            <span>Scarica Guida (3 pagine)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Semaforo del Compostaggio -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border-2 border-slate-200 shadow-xs space-y-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">
+                        <i class="fa-solid fa-traffic-light text-emerald-700 mr-2"></i>Il Semaforo del Compostaggio
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-0.5">
+                        Tocca un colore per scoprire cosa puoi inserire nella compostiera.
+                    </p>
+                </div>
+
+                <!-- Pulsanti Semaforo -->
+                <div class="grid grid-cols-3 gap-2">
+                    <button id="compost-tab-si" onclick="setCompostLight('si')" class="py-3 px-2 rounded-2xl font-extrabold text-sm sm:text-base border-2 transition-all flex items-center justify-center gap-1.5 border-emerald-600 bg-emerald-600 text-white shadow-xs">
+                        <i class="fa-solid fa-circle-check"></i><span>SÌ</span>
+                    </button>
+                    <button id="compost-tab-ni" onclick="setCompostLight('ni')" class="py-3 px-2 rounded-2xl font-extrabold text-sm sm:text-base border-2 transition-all flex items-center justify-center gap-1.5 border-amber-400 bg-amber-50 text-amber-950">
+                        <i class="fa-solid fa-circle-exclamation"></i><span>NÌ (Poco)</span>
+                    </button>
+                    <button id="compost-tab-no" onclick="setCompostLight('no')" class="py-3 px-2 rounded-2xl font-extrabold text-sm sm:text-base border-2 transition-all flex items-center justify-center gap-1.5 border-rose-400 bg-rose-50 text-rose-950">
+                        <i class="fa-solid fa-circle-xmark"></i><span>NO</span>
+                    </button>
+                </div>
+
+                <!-- Pannello SÌ -->
+                <div id="compost-panel-si" class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 sm:p-5 space-y-2">
+                    <h3 class="font-extrabold text-emerald-950 text-base sm:text-lg">
+                        ✔ Materiali ottimi per il compost:
+                    </h3>
+                    <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-slate-800 font-medium">
+                        <li><strong>Scarti di frutta e verdura</strong> (bucce, torsoli, foglie d'insalata).</li>
+                        <li><strong>Fondi di caffè e filtri di tè</strong> (senza graffette metalliche).</li>
+                        <li><strong>Gusci d'uovo schiacciati</strong> e gusci di frutta secca.</li>
+                        <li><strong>Foglie secche, paglia, sfalci d'erba</strong> e piccoli rametti sminuzzati.</li>
+                        <li><strong>Tovaglioli di carta</strong> e cartone non stampato strappato a pezzetti.</li>
+                    </ul>
+                </div>
+
+                <!-- Pannello NÌ -->
+                <div id="compost-panel-ni" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 space-y-2">
+                    <h3 class="font-extrabold text-amber-950 text-base sm:text-lg">
+                        ⚠ Solo in piccole quantità (NÌ):
+                    </h3>
+                    <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-slate-800 font-medium">
+                        <li><strong>Bucce di agrumi</strong> (arance, limoni): contengono oli e conservanti che rallentano i microrganismi.</li>
+                        <li><strong>Aghi di pino e foglie coriacee</strong> (magnolia, alloro): si decompongono molto lentamente.</li>
+                        <li><strong>Pane, pasta e avanzi cotti non conditi:</strong> in piccole dosi per non attirare insetti o topi.</li>
+                        <li><strong>Cenere di legna non trattata:</strong> solo fredda e in piccole manciate.</li>
+                    </ul>
+                </div>
+
+                <!-- Pannello NO -->
+                <div id="compost-panel-no" class="hidden bg-rose-50 border-2 border-rose-400 rounded-2xl p-4 sm:p-5 space-y-2">
+                    <h3 class="font-extrabold text-rose-950 text-base sm:text-lg">
+                        ✘ Mai nella compostiera domestica:
+                    </h3>
+                    <ul class="list-disc pl-5 space-y-1 text-sm sm:text-base text-slate-800 font-medium">
+                        <li><strong>Carne, pesce, ossa, lische e formaggi:</strong> generano cattivi odori e attirano animali.</li>
+                        <li><strong>Lettiere ed escrementi di animali domestici.</strong></li>
+                        <li><strong>Piante malate o infestanti con semi maturi.</strong></li>
+                        <li><strong>Plastica, metalli, vetro, legno verniciato</strong> e riviste patinate.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Pronto Soccorso della Compostiera (Accordion) -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border-2 border-slate-200 shadow-xs space-y-3">
+                <h2 class="text-xl font-extrabold text-slate-900">
+                    <i class="fa-solid fa-kit-medical text-rose-600 mr-2"></i>Pronto Soccorso della Compostiera
+                </h2>
+
+                <!-- FAQ 1 -->
+                <div class="border-2 border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleCompostFaq('odori')" class="w-full p-4 bg-[#FAF9F5] hover:bg-slate-100 flex items-center justify-between gap-3 text-left font-extrabold text-slate-900 text-sm sm:text-base">
+                        <span>👃 Cattivi odori o compost troppo bagnato?</span>
+                        <i id="faq-icon-odori" class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div id="faq-body-odori" class="hidden p-4 bg-white text-sm text-slate-700 border-t border-slate-200">
+                        Manca ossigeno e c'è troppo umido! <strong>Rivolta il cumulo</strong> con una forca e aggiungi abbondante <strong>materiale secco</strong> (foglie secche, cartone strappato o segatura).
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border-2 border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleCompostFaq('moscerini')" class="w-full p-4 bg-[#FAF9F5] hover:bg-slate-100 flex items-center justify-between gap-3 text-left font-extrabold text-slate-900 text-sm sm:text-base">
+                        <span>🦟 Ci sono moscerini intorno alla compostiera?</span>
+                        <i id="faq-icon-moscerini" class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div id="faq-body-moscerini" class="hidden p-4 bg-white text-sm text-slate-700 border-t border-slate-200">
+                        Non lasciare mai gli scarti freschi di frutta scoperchiati in superficie: <strong>copri sempre l'umido</strong> con uno strato di <strong>foglie secche o terra matura</strong>.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border-2 border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleCompostFaq('secco')" class="w-full p-4 bg-[#FAF9F5] hover:bg-slate-100 flex items-center justify-between gap-3 text-left font-extrabold text-slate-900 text-sm sm:text-base">
+                        <span>🏜️ Il cumulo è troppo asciutto e non si trasforma?</span>
+                        <i id="faq-icon-secco" class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div id="faq-body-secco" class="hidden p-4 bg-white text-sm text-slate-700 border-t border-slate-200">
+                        Fai la <strong>prova del pugno</strong>: se stringendo il materiale si sbriciola, <strong>innaffia leggermente</strong> e aggiungi scarti umidi di frutta e verdura.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border-2 border-slate-200 rounded-2xl overflow-hidden">
+                    <button onclick="toggleCompostFaq('lombrichi')" class="w-full p-4 bg-[#FAF9F5] hover:bg-slate-100 flex items-center justify-between gap-3 text-left font-extrabold text-slate-900 text-sm sm:text-base">
+                        <span>🪱 Ho trovato dei lombrichi dentro: è normale?</span>
+                        <i id="faq-icon-lombrichi" class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div id="faq-body-lombrichi" class="hidden p-4 bg-white text-sm text-slate-700 border-t border-slate-200">
+                        <strong>Ottimo segnale!</strong> I lombrichi sono gli alleati migliori del compost: scavano gallerie, portano aria e producono un terriccio fertilissimo. Lasciali lavorare!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SCHEDA 3: SFIDA QUIZ POTENZIATA (10 da pool di 50)    -->
+        <!-- ===================================================== -->
+        <section id="section-quiz" class="hidden max-w-3xl mx-auto animate-pop">
+            <div class="bg-white p-5 sm:p-8 rounded-3xl shadow-xs border-2 border-slate-200">
+                <!-- Schermata Iniziale -->
+                <div id="quiz-start" class="text-center space-y-5 py-4">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-amber-100 text-amber-700 text-4xl border-2 border-amber-400">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        Sfida Quiz del Riciclabolario!
+                    </h2>
+                    <p class="text-slate-700 text-base max-w-xl mx-auto">
+                        <strong>10 domande casuali</strong> estratte da un archivio di <strong>50 sfide</strong> sui casi-trabocchetto di Brindisi, le <strong>Etichette</strong>, il <strong>Compostaggio</strong> e il <strong>Calendario domestico</strong>. Riuscite a fare 10 su 10?
+                    </p>
+                    <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-lg rounded-2xl shadow-md transition-transform active:scale-95">
+                        <i class="fa-solid fa-play mr-2"></i>Inizia la Sfida!
+                    </button>
+                </div>
+
+                <!-- Schermata Domanda Attiva -->
+                <div id="quiz-play" class="hidden space-y-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span id="quiz-progress-text" class="font-extrabold text-slate-800 text-sm bg-slate-100 px-3.5 py-1.5 rounded-xl border border-slate-200">
+                            Domanda 1 di 10
+                        </span>
+                        <span id="quiz-score-badge" class="font-extrabold text-emerald-800 text-sm bg-emerald-50 border border-emerald-300 px-3.5 py-1.5 rounded-xl">
+                            Punti: 0
+                        </span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-blue-700 h-full transition-all duration-300" style="width: 10%"></div>
+                    </div>
+
+                    <!-- Domanda -->
+                    <div class="bg-[#FAF9F5] border-2 border-slate-300 rounded-2xl p-5 sm:p-6 text-center space-y-2">
+                        <div id="quiz-item-icon" class="text-5xl mb-1">🤧</div>
+                        <p id="quiz-question-label" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Dove lo conferisci a Brindisi?</p>
+                        <h3 id="quiz-item-name" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                            Fazzoletto di carta usato
+                        </h3>
+                        <p id="quiz-item-hint" class="text-sm text-slate-600 font-semibold"></p>
+                    </div>
+
+                    <!-- Opzioni Standard (6 contenitori principali) -->
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button onclick="answerQuiz('carta')" class="quiz-opt-btn p-3.5 rounded-2xl border-2 border-blue-700 bg-blue-50 hover:bg-blue-100 text-blue-950 font-extrabold text-left flex items-center gap-3 transition-all">
+                            <span class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-newspaper"></i></span>
+                            <span>CARTA E CARTONE</span>
+                        </button>
+                        <button onclick="answerQuiz('plastica')" class="quiz-opt-btn p-3.5 rounded-2xl border-2 border-amber-600 bg-amber-50 hover:bg-amber-100 text-amber-950 font-extrabold text-left flex items-center gap-3 transition-all">
+                            <span class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-bottle-water"></i></span>
+                            <span>PLASTICA E METALLI</span>
+                        </button>
+                        <button onclick="answerQuiz('secco')" class="quiz-opt-btn p-3.5 rounded-2xl border-2 border-slate-600 bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold text-left flex items-center gap-3 transition-all">
+                            <span class="w-10 h-10 rounded-xl bg-slate-700 text-white flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-trash-can"></i></span>
+                            <span>SECCO RESIDUO</span>
+                        </button>
+                        <button onclick="answerQuiz('organico')" class="quiz-opt-btn p-3.5 rounded-2xl border-2 border-amber-900 bg-orange-50 hover:bg-orange-100 text-amber-950 font-extrabold text-left flex items-center gap-3 transition-all">
+                            <span class="w-10 h-10 rounded-xl bg-amber-900 text-white flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-apple-whole"></i></span>
+                            <span>ORGANICO</span>
+                        </button>
+                        <button onclick="answerQuiz('vetro')" class="quiz-opt-btn p-3.5 rounded-2xl border-2 border-emerald-700 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-extrabold text-left flex items-center gap-3 transition-all">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-wine-bottle"></i></span>
+                            <span>VETRO</span>
+                        </button>
+                        <button onclick="answerQuiz('ecocentro')" class="quiz-opt-btn p-3.5 rounded-2xl border-2 border-violet-700 bg-violet-50 hover:bg-violet-100 text-violet-950 font-extrabold text-left flex items-center gap-3 transition-all">
+                            <span class="w-10 h-10 rounded-xl bg-violet-700 text-white flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-warehouse"></i></span>
+                            <span>ECOCENTRO / CCR</span>
+                        </button>
+                    </div>
+
+                    <!-- Opzioni Multiple per domande personalizzate -->
+                    <div id="quiz-custom-options" class="hidden grid grid-cols-1 gap-2.5"></div>
+
+                    <!-- Feedback Immediato -->
+                    <div id="quiz-feedback" class="hidden p-4 sm:p-5 rounded-2xl border-2 space-y-3 animate-pop text-left">
+                        <div class="flex items-start gap-3">
+                            <div id="quiz-fb-icon" class="text-2xl mt-0.5 shrink-0"></div>
+                            <div class="space-y-1 flex-grow">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 id="quiz-fb-title" class="text-lg font-extrabold"></h4>
+                                    <button type="button" onclick="speakQuizFeedback()" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white border border-slate-300 text-slate-900 font-extrabold text-xs flex items-center gap-1.5 shrink-0 shadow-2xs" title="Ascolta spiegazione">
+                                        <i class="fa-solid fa-volume-high text-blue-700"></i><span>Ascolta</span>
+                                    </button>
+                                </div>
+                                <p id="quiz-fb-desc" class="text-sm sm:text-base font-medium leading-relaxed"></p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <button id="quiz-next-btn" onclick="nextQuestion()" class="w-full sm:w-auto px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-xl transition">
+                                Prossima domanda <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schermata Risultato Finale -->
+                <div id="quiz-result" class="hidden text-center space-y-5 py-4 animate-pop">
+                    <div id="result-badge-icon" class="text-6xl">🏆</div>
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Grado Ecologico Ottenuto</p>
+                        <h2 id="result-rank" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1"></h2>
+                    </div>
+                    <div class="inline-block bg-slate-100 border-2 border-slate-300 px-6 py-3 rounded-2xl">
+                        <span class="text-base font-bold text-slate-700">Punteggio: </span>
+                        <span id="result-score" class="text-2xl font-extrabold text-blue-700">10 / 10</span>
+                    </div>
+                    <p id="result-message" class="text-slate-700 max-w-lg mx-auto text-base"></p>
+                    <div class="pt-2">
+                        <button onclick="startQuiz()" class="w-full sm:w-auto px-7 py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-extrabold rounded-2xl shadow-sm transition">
+                            <i class="fa-solid fa-rotate-right mr-2"></i>Nuova Sfida (altre 10 domande)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SCHEDA 4: GUIDA ALLE ETICHETTE AMBIENTALI              -->
+        <!-- ===================================================== -->
+        <section id="section-etichette" class="hidden space-y-5 animate-pop text-left">
+            <!-- Introduzione -->
+            <div class="bg-slate-900 text-white p-5 sm:p-6 rounded-3xl shadow-md space-y-2">
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-sky-400 text-slate-950 px-3 py-1 rounded-lg">
+                    🏷️ Decodifica le Confezioni
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold">
+                    Come leggere le Etichette Ambientali a Brindisi
+                </h2>
+                <p class="text-sm text-slate-200 leading-relaxed">
+                    Sul retro di merendine, succhi, bottigliette e scatole trovi sempre una <strong>sigla alfanumerica</strong> (es. <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 font-bold">PAP 21</code>, <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 font-bold">PET 01</code>, <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 font-bold">ALU 41</code>). Controllala per non sbagliare contenitore!
+                </p>
+            </div>
+
+            <!-- Griglia Sigle Materiali -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- CARTA E TETRA PAK -->
+                <div class="bg-white p-5 rounded-3xl border-2 border-blue-700 shadow-xs space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-xl bg-blue-700 text-white font-extrabold text-xs uppercase">Carta e Cartone</span>
+                        <i class="fa-solid fa-newspaper text-blue-700 text-xl"></i>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-300 text-blue-950 font-extrabold text-xs">PAP 20 (Cartone ondulato)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-300 text-blue-950 font-extrabold text-xs">PAP 21 (Cartoncino)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-300 text-blue-950 font-extrabold text-xs">PAP 22 (Carta)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-400 text-amber-950 font-extrabold text-xs">C/PAP 84 (Tetra Pak)</span>
+                    </div>
+                    <p class="text-sm text-slate-700 font-medium">
+                        Scatole di merendine, quaderni, fogli e <strong>brik dei succhi (C/PAP 84)</strong>. A Brindisi il Tetra Pak va nella Carta, ricordandosi di <strong>togliere il tappo di plastica</strong>!
+                    </p>
+                </div>
+
+                <!-- PLASTICA -->
+                <div class="bg-white p-5 rounded-3xl border-2 border-amber-500 shadow-xs space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs uppercase">Plastica e Metalli</span>
+                        <i class="fa-solid fa-bottle-water text-amber-600 text-xl"></i>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 font-extrabold text-xs">PET 01</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 font-extrabold text-xs">HDPE 02</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 font-extrabold text-xs">LDPE 04</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 font-extrabold text-xs">PP 05</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 font-extrabold text-xs">PS 06</span>
+                    </div>
+                    <p class="text-sm text-slate-700 font-medium">
+                        Bottiglie d'acqua (<strong>PET 01</strong>), tappi e flaconi (<strong>HDPE 02</strong>), sacchetti e pellicole (<strong>LDPE 04</strong>), vasetti dello yogurt e incarti merendine (<strong>PP 05</strong>), vaschette polistirolo (<strong>PS 06</strong>).
+                    </p>
+                </div>
+
+                <!-- METALLI (CON LA PLASTICA A BRINDISI!) -->
+                <div class="bg-white p-5 rounded-3xl border-2 border-amber-600 shadow-xs space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs uppercase">Plastica e Metalli</span>
+                        <i class="fa-solid fa-can-food text-amber-700 text-xl"></i>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-400 text-amber-950 font-extrabold text-xs">FE 40 (Acciaio / Latta)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-400 text-amber-950 font-extrabold text-xs">ALU 41 (Alluminio)</span>
+                    </div>
+                    <p class="text-sm text-slate-700 font-medium">
+                        Lattine delle bibite, coperchi dello yogurt, stagnola pulita e scatolette in latta. <strong>A Brindisi i metalli vanno sempre con la Plastica, MAI nel Vetro!</strong>
+                    </p>
+                </div>
+
+                <!-- VETRO E COMPOSTABILE -->
+                <div class="bg-white p-5 rounded-3xl border-2 border-emerald-700 shadow-xs space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-xl bg-emerald-700 text-white font-extrabold text-xs uppercase">Vetro &amp; Organico</span>
+                        <i class="fa-solid fa-wine-bottle text-emerald-700 text-xl"></i>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-950 font-extrabold text-xs">GL 70 / GL 71 / GL 72 (Vetro)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-50 border border-amber-700/40 text-amber-950 font-extrabold text-xs">EN 13432 / OK Compost</span>
+                    </div>
+                    <p class="text-sm text-slate-700 font-medium">
+                        <strong>GL 70-72:</strong> bottiglie e barattoli di vetro vuoti (senza tappo) → <strong>Vetro</strong>.<br>
+                        <strong>EN 13432:</strong> sacchetti e manufatti certificati compostabili → <strong>Organico</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Regola delle 3 mosse per le merendine -->
+            <div class="bg-amber-50 border-2 border-amber-400 rounded-3xl p-5 space-y-2">
+                <h3 class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-amber-700"></i>
+                    <span>3 Mosse Prima di Buttare la Merenda:</span>
+                </h3>
+                <ol class="list-decimal pl-5 space-y-1 text-sm sm:text-base text-slate-800 font-medium">
+                    <li><strong>Svuota</strong> completamente la confezione da briciole o liquidi.</li>
+                    <li><strong>Separa</strong> le parti di materiale diverso (es. tappo in plastica dal brik di cartone; coperchio in alluminio dal vasetto dello yogurt).</li>
+                    <li><strong>Schiaccia</strong> bottiglie e scatole per ridurre lo spazio nei cestini della classe!</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- SCHEDA 5: CALENDARIO CASA, CCR & CONTATTI BRINDISI    -->
+        <!-- ===================================================== -->
+        <section id="section-info" class="hidden space-y-5 animate-pop text-left">
+            <!-- Pulsante Principale in Evidenza: Portale Teknoservice Brindisi -->
+            <a href="https://www.teknoserviceitalia.com/puglia/brindisi/brindisi/" target="_blank" rel="noopener noreferrer" class="block bg-emerald-700 hover:bg-emerald-800 text-white p-5 rounded-3xl shadow-md border-2 border-emerald-500 transition-all">
+                <div class="flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-solid fa-globe"></i>
+                        </span>
+                        <div>
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-100">Sito Ufficiale Comune di Brindisi</p>
+                            <h2 class="text-lg sm:text-xl font-extrabold">Vai al portale Teknoservice Brindisi</h2>
+                            <p class="text-xs sm:text-sm text-emerald-100 mt-0.5 break-all">teknoserviceitalia.com/puglia/brindisi/brindisi/</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-2xl shrink-0"></i>
+                </div>
+            </a>
+
+            <!-- ===================================================== -->
+            <!-- CALENDARIO SETTIMANALE UTENZE DOMESTICHE BRINDISI     -->
+            <!-- ===================================================== -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border-2 border-slate-300 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-blue-100 text-blue-900 px-2.5 py-0.5 rounded-lg mb-1">Utenze Domestiche • Porta a Porta</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                            <i class="fa-solid fa-calendar-week text-blue-700 mr-2"></i>Calendario Settimanale Brindisi
+                        </h2>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-slate-900 text-amber-400 px-3 py-1.5 rounded-xl shrink-0 self-start sm:self-center">
+                        <i class="fa-solid fa-moon"></i>
+                        <span>Esposizione: 22:00 – 05:00</span>
+                    </span>
+                </div>
+
+                <!-- Box Dinamico: Cosa si espone stasera? -->
+                <div id="tonight-banner" class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+                    <!-- Popolato automaticamente da renderDomesticCalendar() -->
+                </div>
+
+                <!-- Griglia 7 giorni -->
+                <div id="weekly-calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5">
+                    <!-- Popolato automaticamente da renderDomesticCalendar() -->
+                </div>
+
+                <!-- Avviso Metalli + Regola Orario -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                    <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 flex items-start gap-3">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-600 text-xl mt-0.5 shrink-0"></i>
+                        <p class="text-xs sm:text-sm font-bold text-slate-900">
+                            <strong>ATTENZIONE:</strong> I <strong>metalli</strong> (lattine, barattoli, alluminio) vanno buttati insieme alla <strong>Plastica</strong>, MAI nel Vetro!
+                        </p>
+                    </div>
+                    <div class="bg-slate-100 border-2 border-slate-200 rounded-2xl p-3.5 flex items-start gap-3">
+                        <i class="fa-solid fa-clock text-slate-700 text-xl mt-0.5 shrink-0"></i>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-800">
+                            I mastelli vanno esposti <strong>dalle ore 22:00 del giorno prima entro le ore 05:00</strong> del giorno di raccolta.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Centri Comunali di Raccolta (CCR) -->
+            <div>
+                <h2 class="text-xl font-extrabold text-slate-900 mb-3 px-1">
+                    <i class="fa-solid fa-warehouse text-violet-700 mr-2"></i>Centri Comunali di Raccolta (Ecocentri)
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- CCR Sant'Elia -->
+                    <div class="bg-white p-5 rounded-3xl border-2 border-violet-700 shadow-xs space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="bg-violet-100 text-violet-900 font-extrabold text-xs uppercase px-3 py-1 rounded-lg">Ecocentro Brindisi</span>
+                            <i class="fa-solid fa-location-dot text-violet-700 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-slate-900">CCR SANT'ELIA</h3>
+                            <p class="text-sm font-semibold text-slate-600">Strada per S. Angelo</p>
+                        </div>
+                        <div class="bg-violet-50 rounded-2xl p-3.5 space-y-2 text-sm">
+                            <div class="flex justify-between gap-2 border-b border-violet-200 pb-1.5">
+                                <span class="font-bold text-slate-800">Lun • Mer • Gio • Ven</span>
+                                <span class="font-extrabold text-violet-900">08:30 – 14:30</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="font-bold text-slate-800">Martedì • Sabato</span>
+                                <span class="font-extrabold text-violet-900">08:30 – 16:30</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CCR Paradiso -->
+                    <div class="bg-white p-5 rounded-3xl border-2 border-violet-700 shadow-xs space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="bg-violet-100 text-violet-900 font-extrabold text-xs uppercase px-3 py-1 rounded-lg">Ecocentro Brindisi</span>
+                            <i class="fa-solid fa-location-dot text-violet-700 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-slate-900">CCR PARADISO</h3>
+                            <p class="text-sm font-semibold text-slate-600">Strada della Torretta</p>
+                        </div>
+                        <div class="bg-violet-50 rounded-2xl p-3.5 space-y-2 text-sm">
+                            <div class="flex justify-between gap-2 border-b border-violet-200 pb-1.5">
+                                <span class="font-bold text-slate-800">Mar • Mer • Ven • Sab</span>
+                                <span class="font-extrabold text-violet-900">08:30 – 14:30</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="font-bold text-slate-800">Lunedì • Giovedì</span>
+                                <span class="font-extrabold text-violet-900">08:30 – 16:30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contatti Teknoservice Cliccabili -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border-2 border-slate-300 shadow-xs space-y-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">
+                        <i class="fa-solid fa-headset text-blue-700 mr-2"></i>Contatti Tekno Service Brindisi
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Info e prenotazione <strong>GRATUITA</strong> ritiro ingombranti e R.A.E.E. (rifiuti elettrici ed elettronici).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="tel:800769797" class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-600 hover:bg-emerald-100 transition flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-xl bg-emerald-700 text-white flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-phone-volume"></i></span>
+                        <div>
+                            <p class="text-xs font-extrabold uppercase text-emerald-900">Numero Verde Gratuito</p>
+                            <p class="text-lg font-extrabold text-slate-950">800.769.797</p>
+                        </div>
+                    </a>
+
+                    <a href="tel:3420169222" class="p-4 rounded-2xl bg-blue-50 border-2 border-blue-600 hover:bg-blue-100 transition flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-xl bg-blue-700 text-white flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-mobile-screen"></i></span>
+                        <div>
+                            <p class="text-xs font-extrabold uppercase text-blue-900">Telefono / WhatsApp</p>
+                            <p class="text-lg font-extrabold text-slate-950">342.0169222</p>
+                        </div>
+                    </a>
+
+                    <a href="mailto:verdebrindisi@teknoserviceitalia.com" class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-300 hover:border-slate-500 transition flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-xl bg-slate-800 text-white flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-envelope"></i></span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-extrabold uppercase text-slate-600">Email</p>
+                            <p class="text-sm sm:text-base font-extrabold text-slate-950 truncate">verdebrindisi@teknoserviceitalia.com</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.teknoserviceitalia.com/puglia/brindisi/brindisi/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-300 hover:border-slate-500 transition flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-xl bg-sky-700 text-white flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-globe"></i></span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-extrabold uppercase text-slate-600">Portale Brindisi</p>
+                            <p class="text-sm sm:text-base font-extrabold text-slate-950 truncate">teknoserviceitalia.com/puglia/brindisi/brindisi/</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="bg-slate-100 rounded-2xl px-4 py-3 text-sm font-semibold text-slate-700 flex items-center gap-2.5">
+                    <i class="fa-brands fa-facebook text-blue-700 text-xl"></i>
+                    <span>Facebook: <strong>Teknoserviceitalia</strong> • <strong>Brindisi per la differenziata</strong></span>
+                </div>
+            </div>
+
+            <!-- Nota informativa, attribuzione fonti e finalità didattica -->
+            <div class="bg-amber-50/90 border-2 border-amber-300 rounded-3xl p-5 space-y-2 text-xs sm:text-sm text-slate-700">
+                <div class="flex items-center gap-2 font-extrabold text-slate-900">
+                    <i class="fa-solid fa-circle-info text-amber-600 text-base"></i>
+                    <span>Note sul progetto e trasparenza delle fonti</span>
+                </div>
+                <p>
+                    <strong>Finalità didattica:</strong> Questa web app è un <strong>progetto scolastico dell'IC Santa Chiara di Brindisi</strong> realizzato a scopo esclusivamente educativo e di sensibilizzazione ambientale per studenti e famiglie. <strong>Non è un'applicazione ufficiale</strong> di Teknoservice S.r.l. né del Comune di Brindisi.
+                </p>
+                <p>
+                    <strong>Fonti dei dati:</strong> Le indicazioni sul conferimento dei rifiuti, sugli orari dei CCR e sul compostaggio domestico sono state liberamente rielaborate a fini educativi dalle guide pubbliche sul servizio di igiene urbana del Comune di Brindisi gestito da <strong>Teknoservice S.r.l.</strong> (consultabili sul portale ufficiale collegato in questa pagina).
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER INFORMATIVO DISCRETO (Desktop & Mobile)            -->
+    <!-- ========================================================= -->
+    <footer class="max-w-5xl w-full mx-auto px-4 pb-6 text-center text-xs text-slate-500 space-y-1">
+        <p class="font-semibold text-slate-600">
+            Progetto scolastico dell'IC Santa Chiara di Brindisi • App non ufficiale rielaborata dalle guide pubbliche per il Comune di Brindisi (Teknoservice S.r.l.)
+        </p>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- BOTTOM NAVIGATION BAR (Mobile-first, visibile sotto md)   -->
+    <!-- ========================================================= -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-slate-900 text-white border-t-2 border-slate-700 z-40 px-1.5 py-1.5 shadow-2xl" aria-label="Menu principale mobile">
+        <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+            <button onclick="switchTab('riciclabolario')" data-tab="riciclabolario" class="nav-mobile-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl font-bold text-[11px] transition-all bg-amber-400 text-slate-950">
+                <i class="fa-solid fa-magnifying-glass text-base mb-0.5"></i>
+                <span>Ricicla</span>
+            </button>
+            <button onclick="switchTab('compost')" data-tab="compost" class="nav-mobile-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl font-bold text-[11px] transition-all text-slate-300">
+                <i class="fa-solid fa-seedling text-base mb-0.5"></i>
+                <span>Compost</span>
+            </button>
+            <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-mobile-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl font-bold text-[11px] transition-all text-slate-300">
+                <i class="fa-solid fa-bolt text-base mb-0.5"></i>
+                <span>Quiz</span>
+            </button>
+            <button onclick="switchTab('etichette')" data-tab="etichette" class="nav-mobile-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl font-bold text-[11px] transition-all text-slate-300">
+                <i class="fa-solid fa-tags text-base mb-0.5"></i>
+                <span>Etichette</span>
+            </button>
+            <button onclick="switchTab('info')" data-tab="info" class="nav-mobile-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl font-bold text-[11px] transition-all text-slate-300">
+                <i class="fa-solid fa-calendar-days text-base mb-0.5"></i>
+                <span>Casa/CCR</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- MODAL / BOTTOM-SHEET DETTAGLIO RIFIUTO                    -->
+    <!-- ========================================================= -->
+    <div id="item-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border-t-2 sm:border-2 border-slate-200 overflow-hidden animate-pop text-left">
+            <!-- Header colorato -->
+            <div id="modal-header" class="p-5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="modal-icon-box" class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0"></span>
+                    <div class="min-w-0">
+                        <p class="text-xs font-extrabold uppercase tracking-wider opacity-90">Dove si butta a Brindisi</p>
+                        <h3 id="modal-bin-name" class="text-xl font-extrabold truncate">CARTA E CARTONE</h3>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="w-10 h-10 rounded-xl bg-black/15 hover:bg-black/25 flex items-center justify-center text-xl shrink-0 transition" aria-label="Chiudi">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Corpo del dettaglio -->
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span id="modal-school-badge" class="hidden inline-block text-xs font-extrabold uppercase px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 mb-2">
+                            🎒 Frequente a Scuola
+                        </span>
+                        <h4 id="modal-title" class="text-2xl font-extrabold text-slate-900 leading-tight"></h4>
+                    </div>
+                    <button id="modal-speak-btn" onclick="speakCurrentModal()" class="px-3.5 py-2.5 rounded-2xl bg-sky-100 hover:bg-sky-200 border-2 border-sky-400 text-sky-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shrink-0 transition" title="Ascolta la risposta a voce">
+                        <i class="fa-solid fa-volume-high text-sky-700"></i>
+                        <span>Ascolta</span>
+                    </button>
+                </div>
+
+                <!-- Nota pratica -->
+                <div class="bg-[#FAF9F5] border-2 border-slate-200 rounded-2xl p-4">
+                    <p class="text-xs font-extrabold uppercase text-slate-500 mb-1">Indicazione pratica:</p>
+                    <p id="modal-note" class="text-base text-slate-800 font-semibold leading-relaxed"></p>
+                </div>
+
+                <!-- Consiglio anti-errore -->
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex items-start gap-3">
+                    <i class="fa-solid fa-lightbulb text-amber-600 text-xl mt-0.5 shrink-0"></i>
+                    <div>
+                        <p class="text-xs font-extrabold uppercase text-amber-900">Consiglio anti-errore:</p>
+                        <p id="modal-tip" class="text-sm text-slate-800 font-medium mt-0.5"></p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                    <button onclick="closeModal()" class="flex-grow py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl text-base transition">
+                        Ho capito!
+                    </button>
+                    <button onclick="reportCurrentModalItem()" class="py-3.5 px-4 bg-slate-100 hover:bg-amber-100 border-2 border-slate-300 hover:border-amber-400 text-slate-800 font-extrabold rounded-2xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shrink-0" title="Segnala se questo risultato non corrisponde a ciò che cercavi">
+                        <i class="fa-solid fa-flag text-amber-600"></i>
+                        <span>Segnala errore</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL SEGNALAZIONE ERRORE / PAROLA MANCANTE (PRECOMPILATO)-->
+    <!-- ========================================================= -->
+    <div id="feedback-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="fb-modal-title" onclick="closeFeedbackOnBackdrop(event)">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border-t-2 sm:border-2 border-slate-200 overflow-hidden animate-pop text-left">
+            <div class="p-5 bg-amber-400 text-slate-950 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-11 h-11 rounded-2xl bg-slate-950/10 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-flag"></i>
+                    </span>
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-wider opacity-85">Miglioriamo insieme l'app</p>
+                        <h3 id="fb-modal-title" class="text-lg sm:text-xl font-extrabold">Segnala un errore</h3>
+                    </div>
+                </div>
+                <button onclick="closeFeedbackModal()" class="w-10 h-10 rounded-xl bg-black/10 hover:bg-black/20 flex items-center justify-center text-xl shrink-0" aria-label="Chiudi">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="feedback-form" onsubmit="submitFeedbackReport(event)" class="p-5 sm:p-6 space-y-4">
+                <div>
+                    <label for="fb-query-input" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Cosa avevi chiesto o cercato?</label>
+                    <input type="text" id="fb-query-input" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-slate-50 font-bold text-slate-900 focus:outline-none focus:border-blue-700" placeholder="Es. residui di caffè">
+                </div>
+
+                <div>
+                    <label for="fb-shown-input" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Risposta mostrata dall'app</label>
+                    <input type="text" id="fb-shown-input" readonly class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-slate-100 font-semibold text-slate-700">
+                </div>
+
+                <div>
+                    <label for="fb-error-type" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Qual è stato il problema?</label>
+                    <select id="fb-error-type" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-white font-bold text-slate-900 focus:outline-none focus:border-blue-700">
+                        <option value="Richiesta non compresa (ha mostrato un altro oggetto)">Richiesta non compresa (ha mostrato un altro oggetto)</option>
+                        <option value="Vocabolo / oggetto non trovato">Vocabolo / oggetto non trovato</option>
+                        <option value="Indicazione errata del contenitore">Indicazione errata del contenitore</option>
+                        <option value="Risposta poco chiara / Altro">Risposta poco chiara / Altro</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="fb-notes-input" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Chiarimento o contenitore corretto (facoltativo)</label>
+                    <textarea id="fb-notes-input" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-white font-medium text-slate-900 focus:outline-none focus:border-blue-700" placeholder="Es. Intendevo la polvere del caffè, non la caffettiera..."></textarea>
+                </div>
+
+                <div id="fb-success-box" class="hidden bg-emerald-50 border-2 border-emerald-500 text-emerald-950 rounded-2xl p-3.5 text-sm font-bold space-y-2">
+                    <p id="fb-success-msg"><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Segnalazione inviata con successo! Grazie per aver aiutato a migliorare l'app.</p>
+                    <div id="fb-fallback-actions" class="hidden pt-1 flex flex-wrap gap-2">
+                        <button type="button" onclick="copyLastReport()" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">
+                            <i class="fa-solid fa-copy mr-1"></i>Copia testo segnalazione
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeFeedbackModal()" class="px-4 py-3 rounded-2xl border-2 border-slate-300 font-extrabold text-slate-700 hover:bg-slate-100">
+                        Annulla
+                    </button>
+                    <button type="submit" id="fb-submit-btn" class="flex-grow py-3 px-5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold shadow-xs transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Invia segnalazione</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT: DATABASE RICICLABOLARIO COMPLETO + LOGICA     -->
+    <!-- ========================================================= -->
+    <script>
+        // =========================================================================
+        // CONFIGURAZIONE GOOGLE FORM PER RACCOLTA SEGNALAZIONI SU GOOGLE DRIVE
+        // =========================================================================
+        const GOOGLE_FORM_CONFIG = {
+            enabled: true,
+            formResponseUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf3JUAihG-Wtl5rJb91XCUbp1msVh7fcR0GcXzXBP8Wwom0UA/formResponse',
+            entryQuery: 'entry.1954786941',
+            entryShown: 'entry.481321469',
+            entryErrorType: 'entry.2008313007',
+            entryNotes: 'entry.362572072'
+        };
+
+        // Configurazione visiva e consigli base per ogni categoria di conferimento
+        const BINS = {
+            carta: {
+                id: 'carta',
+                name: 'Carta e Cartone',
+                short: 'Carta',
+                hex: '#1D4ED8',
+                pillActive: 'bg-[#1D4ED8] text-white border-[#1D4ED8]',
+                badge: 'bg-blue-100 text-[#1D4ED8] border-blue-300',
+                header: 'bg-[#1D4ED8] text-white',
+                icon: 'fa-newspaper',
+                defaultTip: 'Assicurati che la carta sia pulita e asciutta. Rimuovi sempre eventuali parti in plastica (come tappi o copertine).'
+            },
+            plastica: {
+                id: 'plastica',
+                name: 'Plastica e Metalli',
+                short: 'Plastica & Metalli',
+                hex: '#B45309',
+                pillActive: 'bg-[#B45309] text-white border-[#B45309]',
+                badge: 'bg-[#FEF3C7] text-[#B45309] border-amber-400',
+                header: 'bg-amber-400 text-slate-950',
+                icon: 'fa-bottle-water',
+                defaultTip: 'Svuota bene i contenitori e schiacciali se possibile. A Brindisi lattine e metalli vanno sempre qui, MAI nel vetro!'
+            },
+            secco: {
+                id: 'secco',
+                name: 'Secco Residuo',
+                short: 'Secco Residuo',
+                hex: '#334155',
+                pillActive: 'bg-[#334155] text-white border-[#334155]',
+                badge: 'bg-slate-200 text-[#334155] border-slate-400',
+                header: 'bg-[#334155] text-white',
+                icon: 'fa-trash-can',
+                defaultTip: 'Qui vanno solo i rifiuti che non possono essere riciclati. Controlla sempre prima se l\'oggetto ha parti riciclabili.'
+            },
+            organico: {
+                id: 'organico',
+                name: 'Organico',
+                short: 'Organico',
+                hex: '#78350F',
+                pillActive: 'bg-[#78350F] text-white border-[#78350F]',
+                badge: 'bg-amber-100 text-[#78350F] border-amber-700/40',
+                header: 'bg-[#78350F] text-white',
+                icon: 'fa-apple-whole',
+                defaultTip: 'Usa sempre sacchetti compostabili. Ricorda che fazzoletti usati e tovaglioli sporchi di cibo vanno qui, non nella carta!'
+            },
+            vetro: {
+                id: 'vetro',
+                name: 'Vetro',
+                short: 'Vetro',
+                hex: '#047857',
+                pillActive: 'bg-[#047857] text-white border-[#047857]',
+                badge: 'bg-emerald-100 text-[#047857] border-emerald-400',
+                header: 'bg-[#047857] text-white',
+                icon: 'fa-wine-bottle',
+                defaultTip: 'SOLO bottiglie, barattoli e vasetti vuoti senza tappo. Mai ceramica, specchi, pyrex o metalli!'
+            },
+            ecocentro: {
+                id: 'ecocentro',
+                name: 'Ecocentro / CCR',
+                short: 'Ecocentro / CCR',
+                hex: '#6D28D9',
+                pillActive: 'bg-[#6D28D9] text-white border-[#6D28D9]',
+                badge: 'bg-violet-100 text-[#6D28D9] border-violet-300',
+                header: 'bg-[#6D28D9] text-white',
+                icon: 'fa-warehouse',
+                defaultTip: 'Portalo gratis ai CCR di Sant\'Elia o Paradiso, oppure prenota il ritiro gratuito al Numero Verde 800.769.797.'
+            },
+            dedicate: {
+                id: 'dedicate',
+                name: 'Raccolte Dedicate',
+                short: 'Raccolte Dedicate',
+                hex: '#BE123C',
+                pillActive: 'bg-[#BE123C] text-white border-[#BE123C]',
+                badge: 'bg-rose-100 text-[#BE123C] border-rose-300',
+                header: 'bg-[#BE123C] text-white',
+                icon: 'fa-box-open',
+                defaultTip: 'Usa gli appositi contenitori stradali, i punti di raccolta presso farmacie/rivenditori o porta tutto all\'Ecocentro.'
+            }
+        };
+
+        // =========================================================================
+        // INTERO RICICLABOLARIO UFFICIALE COMUNE DI BRINDISI (225+ VOCI A-Z)
+        // Formato compatto: [Nome, bin, scuola(1/0), notaPratica, sinonimiRicerca]
+        // =========================================================================
+        const RAW_RICICLABOLARIO = [
+            // A
+            ["Abiti usati", "dedicate", 0, "Conferire nei contenitori stradali per indumenti usati oppure all'Ecocentro.", "vestiti vestito maglietta pantaloni indumenti"],
+            ["Accendino", "secco", 0, "Conferire nel Secco Residuo solo quando è completamente scarico.", ""],
+            ["Addobbo natalizio in carta", "carta", 0, "Solo se interamente in carta o cartoncino non plastificato.", "natale decorazione"],
+            ["Addobbo natalizio sintetico", "secco", 0, "Decorazioni in plastica, palline o festoni sintetici.", "natale palline"],
+            ["Adesivo", "secco", 0, "Etichette e figurine adesive non sono riciclabili nella carta.", "figurina sticker"],
+            ["Ago da cucito", "secco", 0, "Avvolgerlo bene in carta o piccolo contenitore per sicurezza.", ""],
+            ["Ago siringa (protetto dal cappuccio)", "secco", 0, "Inserire sempre il cappuccio di protezione prima di gettarlo.", ""],
+            ["Albero di Natale naturale", "ecocentro", 0, "Conferire presso i CCR di Sant'Elia o Paradiso.", ""],
+            ["Albero di Natale sintetico", "ecocentro", 0, "Conferire presso i CCR o prenotare ritiro ingombranti.", ""],
+            ["Alcool (contenitore)", "plastica", 0, "Flacone vuoto in plastica: conferire in Plastica e Metalli.", ""],
+            ["Alimenti", "organico", 0, "Scarti di cucina e avanzi di cibo.", "cibo avanzi"],
+            ["Alluminio in fogli, vaschette, lattine (puliti)", "plastica", 1, "Pulire dai residui di cibo. A Brindisi l'alluminio va con la Plastica!", "stagnola merenda panino"],
+            ["Ammoniaca (contenitore)", "plastica", 0, "Flacone completamente vuoto in plastica.", ""],
+            ["Antenne", "ecocentro", 0, "Conferire presso i CCR di Sant'Elia o Paradiso.", ""],
+            ["Apparecchiatura elettrica", "ecocentro", 0, "Rifiuto RAEE: portare al CCR o prenotare ritiro gratuito 800.769.797.", "raee elettrodomestico"],
+            ["Armadi", "ecocentro", 0, "Ingombrante: portare al CCR o prenotare ritiro gratuito 800.769.797.", "mobile"],
+            ["Asciugacapelli", "ecocentro", 0, "Piccolo elettrodomestico (RAEE): portare al CCR.", "phon"],
+            ["Aspirapolvere", "ecocentro", 0, "Elettrodomestico (RAEE): portare al CCR.", ""],
+            ["Asse da stiro", "ecocentro", 0, "Ingombrante: portare al CCR.", ""],
+            ["Assi in legno", "ecocentro", 0, "Conferire al CCR.", "legno"],
+            ["Assorbente", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Astuccio", "secco", 1, "Astucci rotti in stoffa o plastica vanno nel Secco Residuo.", "scuola zaino"],
+            ["Attaccapanni", "secco", 0, "Secco Residuo, oppure Ecocentro se di grosse dimensioni.", "gruccia"],
+
+            // B
+            ["Bacinella in plastica", "ecocentro", 0, "Non è un imballaggio: conferire all'Ecocentro (CCR).", "secchio"],
+            ["Bambola (in cattive condizioni)", "secco", 0, "Se non funzionante o rotta, conferire nel Secco Residuo.", "giocattolo"],
+            ["Bancale / Pallet in legno", "ecocentro", 0, "Conferire all'Ecocentro.", "legno"],
+            ["Bandiera", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Barattolo in metallo / latta (vuoto e pulito)", "plastica", 0, "Svuotare e sciacquare leggermente: va in Plastica e Metalli.", "scatoletta tonno pelati"],
+            ["Barattolo in plastica (vuoto e pulito)", "plastica", 0, "Svuotare bene prima di conferirlo in Plastica e Metalli.", ""],
+            ["Barattolo in vetro (vuoto e pulito)", "vetro", 0, "Togliere il tappo (che va nella Plastica e Metalli).", "marmellata nutella"],
+            ["Batteria a stilo o simili (Pile)", "dedicate", 1, "Portare all'Ecocentro, presso i rivenditori o nei contenitori pile stradali.", "pila pile scariche scuola"],
+            ["Batteria di automobili", "ecocentro", 0, "Rifiuto pericoloso: conferire esclusivamente all'Ecocentro.", "auto"],
+            ["Batteria per cellulare", "ecocentro", 0, "Conferire all'Ecocentro o nei punti raccolta dedicati.", "smartphone telefono"],
+            ["Batuffolo di cotone", "secco", 0, "Conferire nel Secco Residuo.", "ovatta"],
+            ["Baule", "ecocentro", 0, "Ingombrante: portare al CCR.", ""],
+            ["Bende e garze (origine domestica)", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Biberon", "secco", 0, "Non è un imballaggio: va nel Secco Residuo.", ""],
+            ["Bicchiere in plastica monouso (pulito)", "plastica", 1, "Svuotato dai liquidi e pulito va in Plastica e Metalli.", "merenda festa"],
+            ["Bicicletta", "ecocentro", 0, "Portare al CCR o prenotare ritiro gratuito.", "bici"],
+            ["Bigiotteria", "secco", 0, "Collane, bracciali e orecchini rotti vanno nel Secco Residuo.", ""],
+            ["Biglia in vetro o plastica", "secco", 0, "Non è un imballaggio: conferire nel Secco Residuo.", ""],
+            ["Bigodini", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Bilancia", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Blister in plastica", "plastica", 0, "Imballaggio trasparente in plastica: va in Plastica e Metalli.", ""],
+            ["Blister in plastica e alluminio accoppiati", "plastica", 0, "Confezioni vuote di compresse o gomme: Plastica e Metalli.", ""],
+            ["Biro (Penna a sfera)", "secco", 1, "Le penne sono plastiche dure, non imballaggi: vanno nel Secco Residuo!", "penna penne scuola"],
+            ["Bomboletta spray con simbolo T e/o F (vuota)", "ecocentro", 0, "Contenitore di sostanze tossiche o infiammabili: portare all'Ecocentro.", ""],
+            ["Borsa acqua calda", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Borsa da viaggio", "ecocentro", 0, "Conferire all'Ecocentro.", "valigia"],
+            ["Borsa per la spesa in plastica", "plastica", 0, "Buste in plastica non biodegradabili: Plastica e Metalli.", "shopper busta"],
+            ["Bottiglia in plastica (vuota)", "plastica", 1, "Svuotala bene e schiacciala per il lungo prima di buttarla.", "acqua bibita merenda"],
+            ["Bottiglia in vetro (vuota e pulita)", "vetro", 0, "Togliere il tappo (che va in Plastica e Metalli) e conferire nel Vetro.", ""],
+            ["Bottone", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Box per bambini", "ecocentro", 0, "Ingombrante: conferire all'Ecocentro.", ""],
+            ["Brik di latte, succhi, ecc. (vuoto e senza tappo)", "carta", 1, "A Brindisi il Tetra Pak va nella Carta! Togli sempre il tappo di plastica.", "succo tetrapak merenda"],
+            ["Bucce di frutta", "organico", 1, "Bucce di banana, mela, arancia e scarti di frutta vanno nell'Organico.", "merenda mela banana"],
+            ["Busta da lettera", "carta", 1, "Se ha la finestrella trasparente in plastica, staccala se possibile.", "lettera scuola"],
+            ["Busta in materiale accoppiato", "secco", 0, "Buste miste carta/plastica non separabili vanno nel Secco Residuo.", ""],
+            ["Busta in plastica per alimenti", "plastica", 1, "Sacchetti trasparenti per panini o merende (puliti): Plastica e Metalli.", "merenda panino sacchetto"],
+
+            // C
+            ["Caffettiera (senza guarnizione)", "plastica", 0, "Togliere la guarnizione in gomma (Secco) e conferire il metallo in Plastica e Metalli.", "moka"],
+            ["Calamita", "secco", 0, "Conferire nel Secco Residuo.", "magnete"],
+            ["Calcolatrice", "ecocentro", 1, "È un piccolo rifiuto elettrico (RAEE): va all'Ecocentro, non nel secco!", "scuola"],
+            ["Calze in nylon e collant", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Calzino", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Camera d'aria per biciclette", "ecocentro", 0, "Conferire all'Ecocentro.", "bici"],
+            ["Candeggina (flacone vuoto e pulito)", "plastica", 0, "Flacone completamente vuoto: Plastica e Metalli.", ""],
+            ["Candela", "secco", 0, "Conferire nel Secco Residuo.", "cera"],
+            ["Canna da pesca", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Cannuccia", "secco", 1, "Le cannucce usate vanno nel Secco Residuo.", "succo bibita merenda"],
+            ["Capelli", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Capsule caffè", "secco", 0, "Capsule non compostabili vanno nel Secco Residuo.", ""],
+            ["Carne", "organico", 0, "Avanzi di carne cruda o cotta vanno nell'Organico.", ""],
+            ["Carriola", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Carrozzina", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Carta (fogli, giornali, riviste)", "carta", 1, "Fogli di quaderno, fotocopie, giornali e riviste pulite.", "fogli foglio protocollo scuola"],
+            ["Carta asciugamani", "carta", 1, "Se pulita o solo bagnata d'acqua va nella Carta e Cartone.", "scottex scuola"],
+            ["Carta assorbente unta", "organico", 0, "Se sporca di cibo o unto va nell'Organico.", "scottex"],
+            ["Carta carbone (copiativa)", "secco", 1, "Carta chimica non riciclabile: Secco Residuo.", "scuola"],
+            ["Carta cerata", "secco", 0, "Non riciclabile nella carta: Secco Residuo.", ""],
+            ["Carta chimica (Scontrino)", "secco", 1, "Gli scontrini sono carta termica: vanno sempre nel Secco Residuo!", "scontrino bar scuola"],
+            ["Carta delle caramelle", "plastica", 1, "Gli incarti delle caramelle vanno in Plastica e Metalli!", "merenda caramella"],
+            ["Carta dell'uovo di Pasqua", "plastica", 0, "Incarto in plastica/polipropilene: va in Plastica e Metalli.", "pasqua"],
+            ["Carta forno", "secco", 0, "La carta da forno non è riciclabile: Secco Residuo.", ""],
+            ["Carta oleata per alimenti", "secco", 1, "La carta oleata dei panini o salumi va nel Secco Residuo, MAI nella carta!", "panino merenda"],
+            ["Carta plastificata", "secco", 1, "Copertine o fogli plastificati non si riciclano: Secco Residuo.", "scuola"],
+            ["Carta stagnola pulita", "plastica", 1, "Fogli di alluminio puliti da residui di cibo: Plastica e Metalli.", "alluminio merenda panino"],
+            ["Carta unta o sporca di colla o altre sostanze", "secco", 1, "Se sporca di colla, tempera o inchiostri chimici va nel Secco Residuo.", "colla tempera arte scuola"],
+            ["Carta vetrata", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Cartone", "carta", 1, "Piegare bene le scatole. Se in grosse quantità portare all'Ecocentro.", "scatola scatolone scuola"],
+            ["Cartone per bevande (latte, succo di frutta)", "carta", 1, "Pulito, schiacciato e SENZA TAPPO: va nella Carta e Cartone.", "brik succo tetrapak merenda"],
+            ["Cartone per pizza (pulito)", "carta", 0, "Solo le parti pulite vanno nella Carta (le parti molto unte nell'Organico).", "pizza"],
+            ["Cartuccia esausta / Toner", "ecocentro", 1, "Portare all'Ecocentro o nei contenitori dedicati a scuola/negozi.", "stampante scuola"],
+            ["Casco per moto e motorino", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Cassetta audio e video, CD", "secco", 0, "CD, DVD, custodie e cassette vanno nel Secco Residuo.", "cd dvd"],
+            ["Cassetta di legno", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Cassetta di plastica", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Cellophane", "plastica", 1, "Pellicole e involucri in cellophane puliti: Plastica e Metalli.", "merenda pellicola"],
+            ["Cellulare", "ecocentro", 0, "Rifiuto elettronico (RAEE): portare all'Ecocentro.", "smartphone telefono"],
+            ["Cenere (di legna spenta)", "organico", 0, "Solo cenere di legna completamente fredda e spenta.", ""],
+            ["Cera", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Ceramica (piccole quantità)", "ecocentro", 0, "Mai nel vetro! Il Riciclabolario indica Ecocentro.", "piatto tazza"],
+            ["Cerino", "secco", 0, "Conferire nel Secco Residuo.", "fiammifero"],
+            ["Cerotto", "secco", 1, "Cerotti usati vanno nel Secco Residuo.", "scuola"],
+            ["Chiodo", "plastica", 0, "Piccolo oggetto in metallo: Plastica e Metalli.", ""],
+            ["Ciabatta", "secco", 0, "Conferire nel Secco Residuo.", "scarpa"],
+            ["Cialda caffè", "organico", 0, "Cialde in carta filtro compostabile vanno nell'Organico.", ""],
+            ["Cibo cotto e crudo", "organico", 1, "Tutti gli avanzi alimentari vanno nell'Organico.", "merenda avanzi"],
+            ["Cintura in plastica, stoffa o cuoio", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Contenitori vuoti di colori a olio, tempera, acrilici", "secco", 1, "Tubetti e barattoli di tempere usati a scuola vanno nel Secco Residuo.", "arte tempera colori scuola"],
+            ["Computer", "ecocentro", 0, "Rifiuto elettronico (RAEE): portare all'Ecocentro.", "pc"],
+            ["Congelatore", "ecocentro", 0, "RAEE ingombrante: CCR o ritiro gratuito 800.769.797.", ""],
+            ["Contenitore in plastica", "plastica", 1, "Imballaggi e vaschette alimentari in plastica vuoti e puliti.", "merenda"],
+            ["Contenitore yogurt (privo di residui)", "plastica", 1, "Pulire i residui di yogurt e separare il coperchio in alluminio (entrambi qui!).", "yogurt vasetto merenda"],
+
+            // D
+            ["Damigiana senza protezione", "vetro", 0, "Solo il vetro, rimuovendo la cesta protettiva.", ""],
+            ["Dentiera", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Deodorante spray uso personale (vuoto)", "plastica", 0, "Solo se completamente vuoto e privo di simboli di pericolo.", ""],
+            ["Depliants pubblicitari", "carta", 0, "Volantini e depliant in carta vanno nella Carta e Cartone.", "volantino"],
+            ["Detersivo (flacone vuoto)", "plastica", 0, "Flacone in plastica vuoto: Plastica e Metalli.", ""],
+            ["Detersivo (sacchetto in plastica)", "plastica", 0, "Ricariche in plastica vuote: Plastica e Metalli.", ""],
+            ["Detersivo (scatola in cartone)", "carta", 0, "Scatola in cartone vuota: Carta e Cartone.", ""],
+            ["Dischetto per computer", "secco", 0, "Conferire nel Secco Residuo.", "floppy"],
+            ["Disco in vinile", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Divano", "ecocentro", 0, "Ingombrante: CCR o ritiro gratuito 800.769.797.", ""],
+            ["Dolce (avanzi)", "organico", 1, "Avanzi di torte, brioche o merendine vanno nell'Organico.", "merenda"],
+            ["DVD (lettore)", "ecocentro", 0, "Rifiuto elettrico (RAEE): portare all'Ecocentro.", ""],
+            ["DVD (disco)", "secco", 0, "Dischi DVD e custodie vanno nel Secco Residuo.", "cd"],
+
+            // E
+            ["Elastico", "secco", 1, "Elastici in gomma vanno nel Secco Residuo.", "scuola"],
+            ["Escrementi di animali domestici", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Etichetta adesiva", "secco", 1, "Etichette adesive e scotch vanno nel Secco Residuo.", "scuola adesivo"],
+            ["Etichetta di indumenti", "secco", 0, "Etichette in tessuto o plastica dei vestiti.", ""],
+            ["Evidenziatore", "secco", 1, "Come penne e pennarelli, va nel Secco Residuo!", "scuola penna pennarello"],
+
+            // F
+            ["Farinacei in genere", "organico", 1, "Pane, pasta, cracker, biscotti avanzati vanno nell'Organico.", "pane merenda"],
+            ["Farmaci scaduti", "dedicate", 0, "Conferire nei contenitori raccolta farmaci (farmacie) o all'Ecocentro.", "medicine"],
+            ["Fazzoletto di carta usato", "organico", 1, "ATTENZIONE: I fazzoletti usati NON vanno nella carta, ma nell'Organico!", "fazzoletto fazzoletti scuola"],
+            ["Fazzoletto di stoffa", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Federa", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Feltrino", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Ferro (oggetto)", "ecocentro", 0, "Oggetti pesanti o non da imballaggio in ferro: Ecocentro.", ""],
+            ["Ferro da calza", "plastica", 0, "Metallo leggero: Plastica e Metalli.", ""],
+            ["Ferro da stiro", "ecocentro", 0, "Rifiuto elettrico (RAEE): Ecocentro.", ""],
+            ["Fiala in plastica", "plastica", 0, "Vuota: Plastica e Metalli.", ""],
+            ["Fiala in vetro", "vetro", 0, "Vuota: Vetro.", ""],
+            ["Fiammifero", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Film in plastica (cellophane)", "plastica", 1, "Pellicole da imballaggio pulite: Plastica e Metalli.", "merenda pellicola"],
+            ["Filo elettrico", "ecocentro", 0, "Cavi e fili elettrici vanno all'Ecocentro.", "cavo caricabatterie"],
+            ["Filo interdentale", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Fondi di caffè e filtri di tè", "organico", 1, "I fondi di caffè della moka e le bustine/filtri di tè vanno nell'Organico (oppure nella compostiera!).", "caffe residui scarti polvere moka bustina"],
+            ["Filtro da tè e caffè", "organico", 0, "Bustine di tè e fondi di caffè vanno nell'Organico.", "caffe residui moka"],
+            ["Fiore finto", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Fiore secco e/o reciso (piccole quantità)", "organico", 0, "Piccoli mazzi di fiori recisi e foglie secche in piccole quantità vanno nell'Organico.", "foglie secche foglia pianta"],
+            ["Fiore secco e/o reciso (grosse quantità)", "ecocentro", 0, "Grosse quantità di verde, potature e foglie secche vanno all'Ecocentro.", "foglie secche giardino"],
+            ["Foglie secche (piccole quantità)", "organico", 0, "Piccole quantità di foglie secche e fiori recisi vanno nell'Organico (oppure nella compostiera). Se in grandi quantità portare all'Ecocentro.", "foglia foglie giardino piante"],
+
+            // G
+            ["Giocattolo in plastica", "ecocentro", 0, "Piccole o grandi dimensioni: portare all'Ecocentro (non nella plastica!).", ""],
+            ["Gioco elettronico", "ecocentro", 0, "Rifiuto elettronico (RAEE): Ecocentro.", ""],
+            ["Giornale", "carta", 1, "Quotidiani e riviste vanno nella Carta e Cartone.", "scuola"],
+            ["Girello per bambini", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Gomma da cancellare", "secco", 1, "Gomme consumate e residui vanno nel Secco Residuo.", "scuola"],
+            ["Gomma da masticare", "secco", 1, "Sempre nel Secco Residuo (mai per terra!).", "chewing gum scuola"],
+            ["Gommapiuma", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Gratta & Vinci", "carta", 0, "Biglietti in cartoncino: Carta e Cartone.", ""],
+            ["Grattugia elettrica", "ecocentro", 0, "RAEE: Ecocentro.", ""],
+            ["Griglia elettrica", "ecocentro", 0, "RAEE: Ecocentro.", ""],
+            ["Grucce in legno", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Grucce in metallo", "plastica", 0, "Metallo: Plastica e Metalli.", ""],
+            ["Grucce in plastica", "plastica", 0, "Conferire in Plastica e Metalli.", ""],
+            ["Guanto in gomma da giardinaggio", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Guanti in lattice", "secco", 1, "Guanti monouso in lattice o nitrile: Secco Residuo.", "scuola"],
+            ["Guarnizione in gomma", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Guscio d'uovo e frutta secca", "organico", 0, "Gusci di uova, noci, mandorle e pistacchi vanno nell'Organico.", "uova uovo gusci"],
+            ["Guscio di molluschi e crostacei", "organico", 0, "Gusci di cozze, vongole e gamberi vanno nell'Organico.", ""],
+            ["Guscio salvatelecomando", "secco", 0, "Conferire nel Secco Residuo.", ""],
+
+            // I
+            ["Imballaggio in cartone (grandi dimensioni)", "ecocentro", 0, "Cartoni molto voluminosi vanno all'Ecocentro.", ""],
+            ["Imballaggio in cartone (piccole dimensioni)", "carta", 1, "Scatole di cartoncino piegate: Carta e Cartone.", "scatola merendina scuola"],
+            ["Imballaggio in metallo e alluminio", "plastica", 1, "Tutti gli imballaggi metallici vanno in Plastica e Metalli.", "lattina merenda"],
+            ["Imballaggio in plastica", "plastica", 1, "Incarti di merendine, patatine, buste e flaconi vuoti.", "merendina merenda"],
+            ["Imballaggio in polistirolo (piccole vaschette pulite)", "plastica", 0, "Vaschette alimentari pulite in polistirolo: Plastica e Metalli.", ""],
+            ["Imballaggio in polistirolo voluminoso", "ecocentro", 0, "Grosso polistirolo da elettrodomestici: Ecocentro.", ""],
+            ["Imballaggio in vetro (pulito)", "vetro", 0, "Bottiglie e vasetti vuoti e puliti: Vetro.", ""],
+            ["Incenso", "secco", 0, "Conferire nel Secco Residuo.", ""],
+
+            // L
+            ["Lacca (contenitore)", "plastica", 0, "Bomboletta vuota per uso personale: Plastica e Metalli.", ""],
+            ["Laccio per scarpe", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Lametta usa e getta", "secco", 0, "Conferire nel Secco Residuo.", "rasoio"],
+            ["Lampadario", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Lampadina fluorescenza / risparmio energetico / neon", "ecocentro", 0, "Rifiuto pericoloso RAEE: portare all'Ecocentro.", ""],
+            ["Lampadina a incandescenza", "secco", 0, "Vecchie lampadine a filamento: Secco Residuo (MAI nel vetro!).", ""],
+            ["Lastra di vetro", "ecocentro", 0, "Lastre di finestre o tavoli: Ecocentro (MAI nel vetro!).", ""],
+            ["Latta", "plastica", 0, "Barattoli in latta vuoti e puliti: Plastica e Metalli.", ""],
+            ["Lattina in alluminio", "plastica", 1, "Bibite e tè in lattina: sempre in Plastica e Metalli, MAI nel vetro!", "bibita coca cola merenda"],
+            ["Lattina in banda stagnata", "plastica", 0, "Vuota e pulita: Plastica e Metalli.", ""],
+            ["Lavastoviglie", "ecocentro", 0, "RAEE ingombrante: CCR o ritiro gratuito 800.769.797.", ""],
+            ["Lavatrice", "ecocentro", 0, "RAEE ingombrante: CCR o ritiro gratuito 800.769.797.", ""],
+            ["Legno", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Lente di ingrandimento", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Lente di occhiali", "secco", 0, "Mai nel vetro: va nel Secco Residuo.", ""],
+            ["Lettiera per gatti (organica)", "organico", 0, "Solo se espressamente indicata come biodegradabile/compostabile.", ""],
+            ["Lettiera per gatti (sintetica)", "secco", 0, "Lettiere minerali o al silicio: Secco Residuo.", ""],
+            ["Libri", "carta", 1, "Se molto rovinati vanno nella Carta (togliendo copertine plastificate).", "libro scuola"],
+            ["Lisca di pesce", "organico", 0, "Scarti di pesce vanno nell'Organico.", ""],
+            ["Lucida-scarpe", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Lumini votivi", "secco", 0, "Conferire nel Secco Residuo.", ""],
+
+            // M
+            ["Macchina per cucire", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Macchina per il pane / gelato", "ecocentro", 0, "RAEE: Ecocentro.", ""],
+            ["Manico in legno o plastica", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Materasso", "ecocentro", 0, "Ingombrante: CCR o ritiro gratuito 800.769.797.", ""],
+            ["Matita", "secco", 1, "Le matite usate vanno nel Secco Residuo (i soli trucioli di legno nell'Organico).", "matite scuola"],
+            ["Mensola in legno", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Mestolo in metallo", "plastica", 0, "Piccolo utensile in metallo: Plastica e Metalli.", ""],
+            ["Metro in plastica o legno", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Mobile in legno", "ecocentro", 0, "Ingombrante: CCR o ritiro gratuito 800.769.797.", ""],
+            ["Molletta in plastica o legno", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Monitor", "ecocentro", 0, "RAEE: Ecocentro.", "schermo pc"],
+            ["Monopattino", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Morsa da banco", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Mozzicone di sigaretta", "secco", 0, "Ben spento, nel Secco Residuo.", ""],
+            ["Musicassetta", "secco", 0, "Conferire nel Secco Residuo.", ""],
+
+            // N
+            ["Nastro adesivo (Scotch)", "secco", 1, "Lo scotch non è riciclabile: va nel Secco Residuo.", "scotch scuola"],
+            ["Nastro per regali", "secco", 0, "Nastri sintetici vanno nel Secco Residuo.", ""],
+            ["Neon", "ecocentro", 0, "Tubi al neon: rifiuto pericoloso, portare all'Ecocentro.", ""],
+            ["Noccioli della frutta", "organico", 1, "Noccioli di pesca, ciliegia, prugna: Organico.", "merenda frutta"],
+            ["Nylon da imballo", "plastica", 0, "Pellicole e nylon da imballaggio puliti: Plastica e Metalli.", ""],
+
+            // O
+            ["Occhiale (lente e montatura)", "secco", 0, "Conferire nel Secco Residuo (MAI nel vetro).", ""],
+            ["Olio di frittura", "ecocentro", 0, "Raccogliere in bottiglia chiusa e portare all'Ecocentro (mai nel lavandino!).", ""],
+            ["Ombrello", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Ombrellone", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Orologio", "secco", 0, "Togliere prima la pila (che va nelle Raccolte Dedicate).", ""],
+            ["Ossa (avanzi di cibo)", "organico", 0, "Avanzi alimentari: Organico.", ""],
+            ["Ovatta", "secco", 0, "Conferire nel Secco Residuo.", "cotone"],
+
+            // P
+            ["Palloncini", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Pallone da gioco", "ecocentro", 1, "Palloni sgonfi o rotti (calcio, basket, pallavolo): Ecocentro.", "palestra scuola"],
+            ["Palo metallico da recinzione", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Pane", "organico", 1, "Avanzi di pane o panini vanno nell'Organico.", "merenda panino"],
+            ["Panno elettrostatico per la polvere", "secco", 0, "Conferire nel Secco Residuo.", "swiffer"],
+            ["Pannolino e pannolone", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Passeggino", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Peli umani e animali", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Pelle di camoscio", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Pellicola in plastica per alimenti (pulita)", "plastica", 1, "Se pulita da residui di cibo va in Plastica e Metalli.", "merenda panino"],
+            ["Peluche", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Pennarello", "secco", 1, "Pennarelli scarichi vanno nel Secco Residuo, NON nella plastica!", "penna penne scuola"],
+            ["Pentola", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Pergamena", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Persiana", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Pesce", "organico", 0, "Scarti e avanzi di pesce: Organico.", ""],
+            ["Pettine in legno o plastica", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Phon", "ecocentro", 0, "Rifiuto elettrico (RAEE): Ecocentro.", "asciugacapelli"],
+            ["Pianta finta", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Piastra bistecchiera (anche non elettrica)", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Piastra per capelli", "ecocentro", 0, "RAEE: Ecocentro.", ""],
+            ["Piastrina per zanzare", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Piatto in ceramica", "ecocentro", 0, "MAI nel vetro! Conferire all'Ecocentro.", ""],
+            ["Piatto in plastica usa e getta", "plastica", 1, "Pulito da residui di cibo: Plastica e Metalli.", "merenda festa"],
+            ["Pizza (avanzi)", "organico", 1, "Croste e avanzi di pizza vanno nell'Organico.", "merenda"],
+            ["Pneumatico per automobili", "ecocentro", 0, "Conferire all'Ecocentro o dal gommista.", "gomma auto"],
+            ["Polistirolo piccole dimensioni (vaschette pulite)", "plastica", 0, "Vaschette per alimenti pulite: Plastica e Metalli.", ""],
+            ["Polistirolo voluminoso da imballaggi", "ecocentro", 0, "Grosso polistirolo: Ecocentro.", ""],
+            ["Poltrona", "ecocentro", 0, "Ingombrante: CCR o ritiro gratuito 800.769.797.", ""],
+            ["Polvere", "secco", 0, "Polvere dell'aspirapolvere o scopa: Secco Residuo.", ""],
+            ["Porcellana (piccole quantità)", "secco", 0, "Piccoli cocci di porcellana: Secco Residuo (MAI nel vetro!).", ""],
+            ["Porcellana (grosse quantità)", "ecocentro", 0, "Grosse quantità: Ecocentro.", ""],
+            ["Porta", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Posata in acciaio", "plastica", 0, "Metallo: Plastica e Metalli.", "forchetta cucchiaio coltello"],
+            ["Posata in plastica", "secco", 1, "ATTENZIONE: A Brindisi le posate in plastica vanno nel Secco Residuo!", "forchetta cucchiaio merenda"],
+            ["Preservativo / Profilattico", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Profumo (contenitore vuoto)", "vetro", 0, "Flacone in vetro vuoto senza tappo: Vetro.", ""],
+            ["Punti metallici", "secco", 1, "Punti della spillatrice vanno nel Secco Residuo.", "spillatrice graffette scuola"],
+
+            // Q
+            ["Quaderno (senza copertina plastificata)", "carta", 1, "Stacca eventuale copertina in plastica o spirale metallica prima di buttarlo!", "quaderni scuola"],
+            ["Quadro", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+
+            // R
+            ["Racchetta da tennis, padel, ping pong", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Radio", "ecocentro", 0, "RAEE: Ecocentro.", ""],
+            ["Rafia naturale", "organico", 0, "Conferire nell'Organico.", ""],
+            ["Rafia sintetica", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Ramaglie e verde (grosse quantità)", "ecocentro", 0, "Potature e sfalci: Ecocentro.", ""],
+            ["Rasoio usa e getta", "secco", 0, "Conferire nel Secco Residuo.", "lametta"],
+            ["Reggette per legatura pacchi", "plastica", 0, "Imballaggio in plastica: Plastica e Metalli.", ""],
+            ["Rete per frutta e verdura", "plastica", 0, "Imballaggio in plastica: Plastica e Metalli.", ""],
+            ["Rete per letti", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Righello", "secco", 1, "Righelli e squadre in plastica dura vanno nel Secco Residuo!", "squadra goniometro scuola"],
+            ["Rivista (non plastificata)", "carta", 1, "Riviste e giornali vanno nella Carta e Cartone.", "scuola"],
+            ["Rossetto", "secco", 0, "Conferire nel Secco Residuo.", "trucchi"],
+            ["Rubinetto", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Rullino fotografico", "secco", 0, "Conferire nel Secco Residuo.", ""],
+
+            // S
+            ["Sacchetto di carta", "carta", 1, "Sacchetti del pane o della merenda (se puliti): Carta e Cartone.", "merenda panino"],
+            ["Sacchetto in plastica", "plastica", 1, "Buste in plastica pulite: Plastica e Metalli.", "merenda busta"],
+            ["Sacchetto per alimenti in materiale poliaccoppiato", "carta", 1, "Il Riciclabolario di Brindisi lo indica nella Carta.", "merenda"],
+            ["Sacchetto per alimenti in plastica", "plastica", 1, "Sacchetti per merendine, patatine o panini: Plastica e Metalli.", "merendina patatine merenda"],
+            ["Sacchetto per aspirapolvere", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Salviette", "secco", 1, "Salviette umidificate vanno sempre nel Secco Residuo (mai nel WC!).", "salvietta scuola"],
+            ["Sanitari (utenze domestiche)", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Scaffale in ferro o legno", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Scala", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Scarpa e scarpone", "dedicate", 0, "Ecocentro oppure contenitori stradali indumenti usati (se in buono stato).", "scarpe"],
+            ["Scarti alimentari", "organico", 1, "Tutti gli scarti di cibo vanno nell'Organico.", "merenda"],
+            ["Scatola per pizza pulita", "carta", 0, "Cartone pulito: Carta e Cartone.", "pizza"],
+            ["Scatoletta in plastica per alimenti (pulita)", "plastica", 0, "Vuota e pulita: Plastica e Metalli.", ""],
+            ["Scatolone", "carta", 1, "Piegare bene prima di conferirlo nella Carta e Cartone.", "cartone scuola"],
+            ["Schermo del computer", "ecocentro", 0, "RAEE: Ecocentro.", "monitor"],
+            ["Sci", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Scontrini", "secco", 1, "Carta termica non riciclabile: sempre nel Secco Residuo!", "scontrino bar scuola"],
+            ["Scopa", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Sdraio", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Secchiello in plastica", "ecocentro", 0, "Non è un imballaggio: Ecocentro.", ""],
+            ["Sedia", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Sfalci d'erba", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Shopper in carta", "carta", 0, "Busta di carta: Carta e Cartone.", ""],
+            ["Shopper in plastica", "plastica", 0, "Busta di plastica: Plastica e Metalli.", ""],
+            ["Sigaretta (mozziconi)", "secco", 0, "Ben spenti, nel Secco Residuo.", ""],
+            ["Siringa con cappuccio", "secco", 0, "Sempre protetta dal cappuccio: Secco Residuo.", ""],
+            ["Smalto per unghie", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Soletta per scarpe", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Sottovaso", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Spazzola", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Spazzolino", "secco", 0, "Plastica dura non da imballaggio: Secco Residuo.", ""],
+            ["Specchio", "ecocentro", 0, "MAI nel vetro! Conferire all'Ecocentro.", ""],
+            ["Spugna", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Stagnola", "plastica", 1, "Fogli di alluminio puliti vanno in Plastica e Metalli!", "alluminio merenda panino"],
+            ["Stendino per biancheria", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Stereo", "ecocentro", 0, "RAEE: Ecocentro.", ""],
+            ["Stracci e stoffe sporche", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Stuzzicadenti", "organico", 0, "Legno naturale: Organico.", ""],
+            ["Sughero", "organico", 0, "Tappi e pezzi in sughero naturale: Organico.", ""],
+
+            // T
+            ["Tagliere in legno / plastica / metallo", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Tanica per uso domestico", "ecocentro", 0, "In latta o plastica: Ecocentro.", ""],
+            ["Tapparella", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Tappeto", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Tappezzeria", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Tappo in metallo (a corona, linguetta, coperchio)", "plastica", 1, "Tutti i tappi metallici vanno in Plastica e Metalli!", "merenda"],
+            ["Tappo in plastica", "plastica", 1, "Tappo del brik del succo o della bottiglia: Plastica e Metalli.", "succo bottiglia merenda"],
+            ["Tappo in sughero", "organico", 0, "Sughero naturale: Organico.", ""],
+            ["Tastiera del computer", "ecocentro", 0, "RAEE: Ecocentro.", ""],
+            ["Tazzina in ceramica", "secco", 0, "MAI nel vetro! Piccola tazzina rotta: Secco Residuo.", ""],
+            ["Telaio per diapositive", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Telecomando", "ecocentro", 0, "RAEE: Ecocentro (togliere prima le pile!).", ""],
+            ["Telefono / Telefonino", "ecocentro", 0, "RAEE: Ecocentro.", "cellulare smartphone"],
+            ["Televisore", "ecocentro", 0, "RAEE ingombrante: CCR o ritiro gratuito 800.769.797.", "tv"],
+            ["Termometro a mercurio", "dedicate", 0, "Rifiuto pericoloso: portare in Farmacia o centri specializzati.", ""],
+            ["Termometro digitale", "ecocentro", 0, "RAEE: Ecocentro.", ""],
+            ["Toner", "ecocentro", 1, "Cartucce e toner esauriti: Ecocentro o contenitori dedicati.", "stampante scuola"],
+            ["Tostapane", "ecocentro", 0, "RAEE: Ecocentro.", ""],
+            ["Tovagliolo in carta sporco di cibo", "organico", 1, "Sporco di cibo o unto va nell'Organico!", "merenda tovagliolo"],
+            ["Tovagliolo in carta sporco di altre sostanze", "secco", 1, "Se sporco di colla, tempera o vernici va nel Secco Residuo!", "colla tempera scuola"],
+            ["Trucchi", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Tubetto di colore", "secco", 1, "Tubetti di tempera, acrilici o olio: Secco Residuo.", "tempera arte scuola"],
+            ["Tubetto di dentifricio", "plastica", 0, "Vuoto: a Brindisi va in Plastica e Metalli!", ""],
+            ["Tubo al neon", "ecocentro", 0, "Rifiuto pericoloso: Ecocentro.", ""],
+            ["Tubo in ferro", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Tubo in gomma", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+
+            // U
+            ["Uncinetto", "plastica", 0, "Metallo/plastica: Plastica e Metalli.", ""],
+            ["Unghia", "organico", 0, "Organico.", ""],
+            ["Unghia finta", "secco", 0, "Secco Residuo.", ""],
+            ["Uova", "organico", 0, "Uova e gusci d'uovo: Organico.", ""],
+
+            // V
+            ["Valigia", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Vaschetta per alimenti in plastica / polistirolo", "plastica", 1, "Pulita da residui di cibo: Plastica e Metalli.", "merenda"],
+            ["Vaschetta per alimenti in alluminio / latta", "plastica", 1, "Pulita da residui di cibo: Plastica e Metalli.", "alluminio merenda"],
+            ["Vaso in plastica (vaso da fiori)", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Vaso in terracotta", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Vassoio", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Vassoio di piante da vivaio", "ecocentro", 0, "Conferire all'Ecocentro.", ""],
+            ["Verdura", "organico", 0, "Scarti di verdura cruda o cotta: Organico.", ""],
+            ["Videocassetta", "secco", 0, "Conferire nel Secco Residuo.", ""],
+            ["Videoregistratore", "ecocentro", 0, "RAEE: Ecocentro.", ""],
+
+            // Z
+            ["Zanzariera", "ecocentro", 0, "Ingombrante: Ecocentro.", ""],
+            ["Zerbino", "ecocentro", 0, "Conferire all'Ecocentro.", ""]
+        ];
+
+        // Trasforma l'array compatto in oggetti strutturati
+        const ITEMS = RAW_RICICLABOLARIO.map((row, idx) => ({
+            id: idx + 1,
+            name: row[0],
+            bin: row[1],
+            school: row[2] === 1,
+            note: row[3],
+            keywords: (row[0] + ' ' + row[4] + ' ' + BINS[row[1]].name).toLowerCase(),
+            letter: row[0].charAt(0).toUpperCase()
+        }));
+
+        // =========================================================================
+        // CALENDARIO UFFICIALE UTENZE DOMESTICHE - COMUNE DI BRINDISI
+        // =========================================================================
+        const WEEKLY_CALENDAR = [
+            { dayIndex: 1, short: 'LUN', name: 'Lunedì',    bins: ['organico', 'plastica'] },
+            { dayIndex: 2, short: 'MAR', name: 'Martedì',   bins: ['secco'] },
+            { dayIndex: 3, short: 'MER', name: 'Mercoledì', bins: ['organico', 'vetro'] },
+            { dayIndex: 4, short: 'GIO', name: 'Giovedì',   bins: ['carta'] },
+            { dayIndex: 5, short: 'VEN', name: 'Venerdì',   bins: ['organico', 'plastica'] },
+            { dayIndex: 6, short: 'SAB', name: 'Sabato',    bins: ['secco'] },
+            { dayIndex: 0, short: 'DOM', name: 'Domenica',  bins: [] }
+        ];
+
+        function renderDomesticCalendar() {
+            const tonightBox = document.getElementById('tonight-banner');
+            const gridBox = document.getElementById('weekly-calendar-grid');
+            if (!tonightBox || !gridBox) return;
+
+            const todayJs = new Date().getDay();
+            const tomorrowJs = (todayJs + 1) % 7;
+            const tomorrowPlan = WEEKLY_CALENDAR.find(d => d.dayIndex === tomorrowJs);
+            const todayPlan = WEEKLY_CALENDAR.find(d => d.dayIndex === todayJs);
+
+            if (tomorrowPlan && tomorrowPlan.bins.length > 0) {
+                const pillsHtml = tomorrowPlan.bins.map(binId => {
+                    const b = BINS[binId];
+                    return `
+                        <span class="px-3 py-1.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-2xs ${b.header}">
+                            <i class="fa-solid ${b.icon}"></i>
+                            <span>${b.name}</span>
+                        </span>
+                    `;
+                }).join('');
+
+                tonightBox.innerHTML = `
+                    <div class="space-y-1">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
+                            <i class="fa-solid fa-bell mr-1"></i>Oggi è ${todayPlan.name} • Stasera dalle 22:00
+                        </p>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">
+                            Per il ritiro di domani (${tomorrowPlan.name}) esponi:
+                        </h3>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        ${pillsHtml}
+                    </div>
+                `;
+            } else {
+                tonightBox.innerHTML = `
+                    <div class="space-y-1">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                            <i class="fa-solid fa-mug-hot mr-1"></i>Oggi è ${todayPlan.name} • Stasera riposo!
+                        </p>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">
+                            Domani è Domenica: nessuna raccolta prevista.
+                        </h3>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-200 font-extrabold text-xs sm:text-sm shrink-0">
+                        Prossima esposizione: Domenica sera
+                    </span>
+                `;
+            }
+
+            gridBox.innerHTML = WEEKLY_CALENDAR.map(day => {
+                const isToday = day.dayIndex === todayJs;
+                const isTomorrow = day.dayIndex === tomorrowJs;
+
+                let cardBorder = 'border-slate-200 bg-[#FAF9F5]';
+                let dayBadge = '';
+                if (isToday) {
+                    cardBorder = 'border-blue-600 bg-blue-50/70 ring-2 ring-blue-300';
+                    dayBadge = '<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-blue-700 text-white">Oggi</span>';
+                } else if (isTomorrow) {
+                    cardBorder = 'border-amber-500 bg-amber-50/60';
+                    dayBadge = '<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-amber-400 text-slate-950">Domani</span>';
+                }
+
+                const fractionsHtml = day.bins.length > 0
+                    ? day.bins.map(binId => {
+                        const b = BINS[binId];
+                        return `
+                            <div class="px-2.5 py-2 rounded-xl border font-extrabold text-xs flex items-center gap-1.5 ${b.badge}">
+                                <i class="fa-solid ${b.icon} shrink-0"></i>
+                                <span class="leading-tight">${b.short}</span>
+                            </div>
+                        `;
+                    }).join('')
+                    : `<div class="px-2.5 py-2 rounded-xl border border-dashed border-slate-300 text-slate-500 font-bold text-xs text-center">Nessuna raccolta</div>`;
+
+                return `
+                    <div class="rounded-2xl border-2 p-3 flex flex-col gap-2 transition-all ${cardBorder}">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="font-extrabold text-slate-900 text-sm">${day.name}</span>
+                            ${dayBadge}
+                        </div>
+                        <div class="flex flex-col gap-1.5 mt-auto">
+                            ${fractionsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // POOL DI 50 DOMANDE QUIZ (Riciclabolario, Etichette, Compost, Calendario)
+        // =========================================================================
+        const QUIZ_POOL = [
+            // --- 1-20: Casi-trabocchetto a scuola e a casa (Riciclabolario Brindisi) ---
+            {
+                emoji: "🤧",
+                name: "Fazzoletto di carta usato",
+                hint: "Appena usato in classe",
+                correct: "organico",
+                explanation: "Tranello classico! I fazzoletti di carta usati NON vanno nella carta, ma nell'Organico perché sono compostabili."
+            },
+            {
+                emoji: "🍬",
+                name: "Carta delle caramelle",
+                hint: "Incarto della ricreazione",
+                correct: "plastica",
+                explanation: "Anche se la chiamiamo 'carta', la carta delle caramelle è un imballaggio in plastica/alluminio: va in Plastica e Metalli!"
+            },
+            {
+                emoji: "🧻",
+                name: "Tovagliolo di carta sporco di cibo",
+                hint: "Usato per pulirsi dopo il panino",
+                correct: "organico",
+                explanation: "I tovaglioli di carta sporchi di cibo o unto vanno nell'Organico."
+            },
+            {
+                emoji: "🎨",
+                name: "Tovagliolo di carta sporco di colla o tempera",
+                hint: "Usato durante l'ora di Arte",
+                correct: "secco",
+                explanation: "Attenzione alla differenza! Se il tovagliolo è sporco di colla, tempera o altre sostanze chimiche va nel Secco Residuo."
+            },
+            {
+                emoji: "📓",
+                name: "Quaderno (senza copertina plastificata)",
+                hint: "Quaderno finito a fine anno",
+                correct: "carta",
+                explanation: "Esatto! Togliendo eventuali copertine in plastica o spirali metalliche, il quaderno va nella Carta e Cartone."
+            },
+            {
+                emoji: "🧃",
+                name: "Brik del succo di frutta (vuoto e senza tappo)",
+                hint: "Contenitore in Tetra Pak",
+                correct: "carta",
+                explanation: "A Brindisi il Tetra Pak va nella Carta e Cartone! Ricorda sempre di svuotarlo e togliere il tappo di plastica."
+            },
+            {
+                emoji: "🥫",
+                name: "Lattina in alluminio",
+                hint: "Bibita finita a merenda",
+                correct: "plastica",
+                explanation: "A Brindisi tutti i metalli (lattine, stagnola, barattoli) vanno insieme alla Plastica, MAI nel vetro!"
+            },
+            {
+                emoji: "🖊️",
+                name: "Biro / Evidenziatore / Righello rotto",
+                hint: "Materiale dell'astuccio",
+                correct: "secco",
+                explanation: "Penne, evidenziatori e righelli sono plastiche dure e non imballaggi: vanno nel Secco Residuo."
+            },
+            {
+                emoji: "🍴",
+                name: "Posata in plastica usa e getta",
+                hint: "Forchetta o cucchiaino in plastica",
+                correct: "secco",
+                explanation: "Attenzione! Mentre piatti e bicchieri in plastica vanno nella Plastica, a Brindisi le posate in plastica vanno nel Secco Residuo."
+            },
+            {
+                emoji: "🥄",
+                name: "Posata in acciaio rovinata",
+                hint: "Cucchiaio o forchetta in metallo",
+                correct: "plastica",
+                explanation: "Le posate in acciaio sono metallo: secondo il Riciclabolario di Brindisi vanno in Plastica e Metalli!"
+            },
+            {
+                emoji: "🪥",
+                name: "Tubetto di dentifricio (vuoto)",
+                hint: "Igiene personale a casa",
+                correct: "plastica",
+                explanation: "Ottimo! A Brindisi il tubetto di dentifricio vuoto va conferito in Plastica e Metalli."
+            },
+            {
+                emoji: "🧾",
+                name: "Scontrino del bar o cartoleria",
+                hint: "Carta termica",
+                correct: "secco",
+                explanation: "Gli scontrini sono stampati su carta chimica/termica che rovina il riciclo della carta: vanno sempre nel Secco Residuo."
+            },
+            {
+                emoji: "🖩",
+                name: "Calcolatrice rotta",
+                hint: "Oggetto scolastico con schermo e circuiti",
+                correct: "ecocentro",
+                explanation: "La calcolatrice è un rifiuto elettrico (RAEE): va portata all'Ecocentro (CCR Sant'Elia o Paradiso), mai nel secco!"
+            },
+            {
+                emoji: "🥪",
+                name: "Carta oleata del panino",
+                hint: "Incarto della merenda",
+                correct: "secco",
+                explanation: "La carta oleata per alimenti, la carta forno e la carta plastificata non si riciclano: vanno nel Secco Residuo."
+            },
+            {
+                emoji: "🪞",
+                name: "Specchio rotto",
+                hint: "Oggetto da bagno o camera",
+                correct: "ecocentro",
+                explanation: "Gli specchi contengono rivestimenti chimici che rovinano la fusione del vetro: MAI nel vetro! Portali all'Ecocentro."
+            },
+            {
+                emoji: "🍽️",
+                name: "Piatto in ceramica rotto",
+                hint: "Stoviglia da cucina",
+                correct: "ecocentro",
+                explanation: "La ceramica non fonde alla stessa temperatura del vetro! A Brindisi il piatto in ceramica va all'Ecocentro (e mai nel vetro)."
+            },
+            {
+                emoji: "💡",
+                name: "Lampadina a risparmio energetico o LED",
+                hint: "Illuminazione di casa o scuola",
+                correct: "ecocentro",
+                explanation: "Le lampadine a risparmio energetico, LED e i tubi al neon sono RAEE pericolosi: vanno portati all'Ecocentro."
+            },
+            {
+                emoji: "🔥",
+                name: "Vecchia lampadina a incandescenza (filamento)",
+                hint: "Non contiene gas né circuiti elettronici",
+                correct: "secco",
+                explanation: "Le vecchie lampadine a filamento vanno nel Secco Residuo: NON vanno mai messe nel vetro!"
+            },
+            {
+                emoji: "☕",
+                name: "Fondi di caffè e filtri di tè",
+                hint: "Dopo aver preparato la moka",
+                correct: "organico",
+                explanation: "Fondi di caffè e bustine/filtri di tè sono materiale organico prezioso: vanno nell'Organico (o nella compostiera!)."
+            },
+            {
+                emoji: "🥚",
+                name: "Gusci d'uovo e gusci di noci",
+                hint: "Scarti di cucina",
+                correct: "organico",
+                explanation: "I gusci d'uovo e quelli di frutta secca (noci, mandorle, pistacchi) sono biodegradabili e vanno nell'Organico."
+            },
+
+            // --- 21-37: Altri casi frequenti a scuola e in casa ---
+            {
+                emoji: "🍕",
+                name: "Scatola della pizza pulita",
+                hint: "Senza residui di olio o formaggio",
+                correct: "carta",
+                explanation: "Il cartone della pizza pulito va nella Carta e Cartone (le parti molto unte di olio e cibo vanno invece nell'Organico)."
+            },
+            {
+                emoji: "🍰",
+                name: "Carta da forno usata",
+                hint: "Usata per cuocere dolci o pizza",
+                correct: "secco",
+                explanation: "La carta da forno è trattata con silicone/antiaderenti e non è riciclabile nella carta: va nel Secco Residuo."
+            },
+            {
+                emoji: "🥛",
+                name: "Vasetto dello yogurt vuoto e pulito",
+                hint: "Merenda di plastica con coperchio in alluminio",
+                correct: "plastica",
+                explanation: "Sia il vasetto di plastica sia il coperchio in alluminio (separati e puliti dai residui) vanno in Plastica e Metalli!"
+            },
+            {
+                emoji: "🍫",
+                name: "Carta stagnola pulita",
+                hint: "Foglio di alluminio usato per il panino",
+                correct: "plastica",
+                explanation: "La stagnola pulita da briciole e residui di cibo è alluminio: a Brindisi va in Plastica e Metalli."
+            },
+            {
+                emoji: "🧸",
+                name: "Giocattolo in plastica rotto",
+                hint: "Non è un imballaggio",
+                correct: "ecocentro",
+                explanation: "Attenzione! I giocattoli in plastica non sono imballaggi: secondo il Riciclabolario di Brindisi vanno all'Ecocentro (non nella plastica!)."
+            },
+            {
+                emoji: "🪣",
+                name: "Bacinella o secchio in plastica rotto",
+                hint: "Oggetto di plastica dura per la casa",
+                correct: "ecocentro",
+                explanation: "Bacinelle, secchi e sedie in plastica non sono imballaggi: vanno conferiti all'Ecocentro (CCR)."
+            },
+            {
+                emoji: "💿",
+                name: "CD, DVD e loro custodie",
+                hint: "Vecchi dischi rovinati",
+                correct: "secco",
+                explanation: "CD, DVD, cassette audio/video e custodie non si riciclano nella plastica: vanno nel Secco Residuo."
+            },
+            {
+                emoji: "🦷",
+                name: "Spazzolino da denti consumato",
+                hint: "Plastica dura mista a setole",
+                correct: "secco",
+                explanation: "Lo spazzolino non è un imballaggio ed è composto da più materiali: va nel Secco Residuo."
+            },
+            {
+                emoji: "🍾",
+                name: "Bottiglia di vetro vuota (senza tappo)",
+                hint: "Acqua, olio o succo di frutta",
+                correct: "vetro",
+                explanation: "Bottiglie, barattoli e vasetti vuoti vanno nel Vetro. Ricorda di togliere il tappo (che va in Plastica e Metalli)!"
+            },
+            {
+                emoji: "🧴",
+                name: "Flacone vuoto di shampoo o detersivo",
+                hint: "Imballaggio in plastica per l'igiene",
+                correct: "plastica",
+                explanation: "Tutti i flaconi vuoti di prodotti per l'igiene della casa e della persona vanno in Plastica e Metalli."
+            },
+            {
+                emoji: "🍳",
+                name: "Olio di frittura esausto",
+                hint: "Raccolto in una bottiglia chiusa",
+                correct: "ecocentro",
+                explanation: "Mai versare l'olio nel lavandino! Raccoglilo in una bottiglia di plastica chiusa e portalo all'Ecocentro."
+            },
+            {
+                emoji: "🕶️",
+                name: "Occhiali rotti (lenti e montatura)",
+                hint: "Non sono vetro da imballaggio",
+                correct: "secco",
+                explanation: "Le lenti degli occhiali sono trattate otticamente: non vanno MAI nel vetro, ma nel Secco Residuo."
+            },
+            {
+                emoji: "🩹",
+                name: "Cerotto usato e salviette umidificate",
+                hint: "Igiene quotidiana",
+                correct: "secco",
+                explanation: "Cerotti, cotone, garze domestiche e salviette umidificate vanno sempre nel Secco Residuo (e mai nel WC!)."
+            },
+            {
+                emoji: "🧶",
+                name: "Tappo in sughero naturale",
+                hint: "Tappo di una bottiglia di vino o spumante",
+                correct: "organico",
+                explanation: "Il sughero naturale è un materiale vegetale biodegradabile: a Brindisi va nell'Organico!"
+            },
+            {
+                emoji: "🥤",
+                name: "Bicchiere e piatto in plastica monouso (puliti)",
+                hint: "Usati per una festa in classe",
+                correct: "plastica",
+                explanation: "A differenza delle posate (Secco), piatti e bicchieri in plastica monouso svuotati e puliti vanno in Plastica e Metalli."
+            },
+            {
+                emoji: "📎",
+                name: "Punti metallici della spillatrice e scotch",
+                hint: "Cancelleria scolastica",
+                correct: "secco",
+                explanation: "Nastro adesivo (scotch), etichette adesive e punti della spillatrice vanno nel Secco Residuo."
+            },
+            {
+                emoji: "📦",
+                name: "Grosso polistirolo da imballaggio elettrodomestici",
+                hint: "Blocchi voluminosi di una TV o lavatrice",
+                correct: "ecocentro",
+                explanation: "Mentre le piccole vaschette alimentari pulite vanno nella Plastica, il polistirolo voluminoso va all'Ecocentro."
+            },
+
+            // --- 38-42: Domande sulle Etichette Ambientali ---
+            {
+                type: "custom",
+                emoji: "🏷️",
+                label: "Etichette Ambientali sulle Confezioni",
+                name: "Trovi la sigla 'PAP 21' sul cartoncino della merendina: dove va?",
+                hint: "Guida alle Etichette",
+                options: [
+                    "Nella Carta e Cartone",
+                    "Nella Plastica e Metalli",
+                    "Nel Secco Residuo"
+                ],
+                correctIndex: 0,
+                explanation: "PAP (20, 21, 22) sta per Paper (Carta/Cartoncino): va nella Carta e Cartone!"
+            },
+            {
+                type: "custom",
+                emoji: "🧃",
+                label: "Etichette Ambientali sulle Confezioni",
+                name: "Sul brik del succo c'è scritto 'C/PAP 84' (Tetra Pak): dove si butta a Brindisi?",
+                hint: "Attenzione alle regole locali di Brindisi",
+                options: [
+                    "Nel Secco Residuo",
+                    "Nella Carta e Cartone (svuotato e senza tappo)",
+                    "Nel Vetro"
+                ],
+                correctIndex: 1,
+                explanation: "A Brindisi il Tetra Pak (C/PAP 84) va nella Carta e Cartone! Ricorda sempre di togliere il tappo di plastica."
+            },
+            {
+                type: "custom",
+                emoji: "🥫",
+                label: "Etichette Ambientali sulle Confezioni",
+                name: "Leggi la sigla 'ALU 41' o 'FE 40' su una confezione: cosa significa e dove va?",
+                hint: "Metalli a Brindisi",
+                options: [
+                    "Alluminio o Acciaio → va nel Vetro",
+                    "Alluminio o Acciaio → va in Plastica e Metalli",
+                    "Plastica dura → va nel Secco Residuo"
+                ],
+                correctIndex: 1,
+                explanation: "ALU 41 è Alluminio e FE 40 è Acciaio/Latta: a Brindisi tutti i metalli vanno in Plastica e Metalli, mai nel Vetro!"
+            },
+            {
+                type: "custom",
+                emoji: "🍼",
+                label: "Etichette Ambientali sulle Confezioni",
+                name: "Le sigle 'PET 01', 'PP 05' e 'LDPE 04' indicano quale materiale?",
+                hint: "Controlla bottigliette e incarti",
+                options: [
+                    "Vetro riciclabile",
+                    "Plastica da imballaggio (va in Plastica e Metalli)",
+                    "Carta plastificata (va nel Secco)"
+                ],
+                correctIndex: 1,
+                explanation: "PET, HDPE, LDPE, PP e PS sono le sigle degli imballaggi in plastica: vanno tutti in Plastica e Metalli!"
+            },
+            {
+                type: "custom",
+                emoji: "🫙",
+                label: "Etichette Ambientali sulle Confezioni",
+                name: "Trovi la sigla 'GL 70' su un barattolo vuoto: in quale contenitore va?",
+                hint: "GL deriva dall'inglese 'Glass'",
+                options: [
+                    "Nel Vetro (senza tappo)",
+                    "Nella Plastica e Metalli",
+                    "Nell'Organico"
+                ],
+                correctIndex: 0,
+                explanation: "GL 70, 71 e 72 indicano il Vetro (incolore, verde o marrone): conferiscilo nel Vetro dopo aver tolto il tappo!"
+            },
+
+            // --- 43-47: Domande sul Compostaggio Domestico ---
+            {
+                type: "custom",
+                emoji: "🪱",
+                label: "Domanda sul Compostaggio Domestico",
+                name: "Trovi dei lombrichi nella compostiera: cosa devi fare?",
+                hint: "Manuale Compostiamoci Bene!",
+                options: [
+                    "Lasciarli lavorare: sono alleati che arieggiano e accelerano il compost",
+                    "Toglierli subito perché rovinano il compost",
+                    "Svuotare tutta la compostiera e ricominciare"
+                ],
+                correctIndex: 0,
+                explanation: "Esatto! I lombrichi sono preziosi alleati del compostaggio: facilitano la degradazione degli scarti e portano aria nella miscela."
+            },
+            {
+                type: "custom",
+                emoji: "🍊",
+                label: "Domanda sul Compostaggio Domestico",
+                name: "Come vanno gestite le bucce di agrumi nella compostiera?",
+                hint: "Semaforo del compostaggio",
+                options: [
+                    "In grandi quantità: accelerano il processo",
+                    "Solo in piccole quantità (NÌ), perché i conservanti rallentano il compost",
+                    "Vanno messe nel Vetro"
+                ],
+                correctIndex: 1,
+                explanation: "Le bucce di agrumi (come gli aghi di pino) sono nel giallo (NÌ): inseriscile solo in piccole quantità per non rallentare il processo."
+            },
+            {
+                type: "custom",
+                emoji: "✊",
+                label: "Domanda sul Compostaggio Domestico",
+                name: "Nella 'prova del pugno', se stringendo il compost esce acqua cosa fai?",
+                hint: "Regola d'oro n. 5: Umidità",
+                options: [
+                    "Aggiungi altra acqua con l'innaffiatoio",
+                    "Aggiungi materiale secco (cartone, segatura o paglia)",
+                    "Chiudi tutti i fori della compostiera"
+                ],
+                correctIndex: 1,
+                explanation: "Se esce acqua il compost è troppo umido e rischia di soffocare i batteri buoni: aggiungi cartone, segatura asciutta o paglia!"
+            },
+            {
+                type: "custom",
+                emoji: "🦴",
+                label: "Domanda sul Compostaggio Domestico",
+                name: "Ossa e lische di pesce si possono mettere nel compost domestico?",
+                hint: "Semaforo del compostaggio",
+                options: [
+                    "SÌ, sempre",
+                    "NO, sono vietate nella compostiera domestica",
+                    "Solo se bagnate"
+                ],
+                correctIndex: 1,
+                explanation: "Nel compostaggio domestico ossa e lische sono nel ROSSO (NO): si degradano con difficoltà e attirano animali."
+            },
+            {
+                type: "custom",
+                emoji: "🌳",
+                label: "Domanda sul Compostaggio Domestico",
+                name: "Dove conviene posizionare la compostiera nel giardino della scuola o di casa?",
+                hint: "Tutorial costruzione compostiera",
+                options: [
+                    "Su una lastra di cemento in pieno sole tutto l'anno",
+                    "Direttamente sulla nuda terra, sotto alberi a foglie caduche",
+                    "Al chiuso dentro uno sgabuzzino"
+                ],
+                correctIndex: 1,
+                explanation: "Perfetto! Sulla nuda terra possono salire lombrichi e microrganismi, e gli alberi a foglie caduche danno ombra d'estate e sole d'inverno."
+            },
+
+            // --- 48-50: Domande sul Calendario e Regole di Brindisi ---
+            {
+                type: "custom",
+                emoji: "🕙",
+                label: "Calendario Utenze Domestiche Brindisi",
+                name: "In quale fascia oraria vanno esposti i mastelli della differenziata a Brindisi?",
+                hint: "Regola porta a porta",
+                options: [
+                    "Dalle 22:00 del giorno prima entro le 05:00 del giorno di raccolta",
+                    "A qualsiasi ora del pomeriggio",
+                    "Solo tra le 08:00 e le 12:00"
+                ],
+                correctIndex: 0,
+                explanation: "Esatto! A Brindisi i rifiuti domestici vanno esposti dalle ore 22:00 della sera precedente entro le ore 05:00 del mattino di raccolta."
+            },
+            {
+                type: "custom",
+                emoji: "📅",
+                label: "Calendario Utenze Domestiche Brindisi",
+                name: "In quali giorni della settimana si raccolgono Plastica e Metalli a Brindisi?",
+                hint: "Controlla la scheda Casa & CCR",
+                options: [
+                    "Martedì e Sabato",
+                    "Lunedì e Venerdì",
+                    "Solo Giovedì"
+                ],
+                correctIndex: 1,
+                explanation: "Bravissimo! Plastica e Metalli si raccolgono Lunedì e Venerdì (quindi si espongono Domenica sera e Giovedì sera dalle 22:00)."
+            },
+            {
+                type: "custom",
+                emoji: "🚚",
+                label: "Servizi Comunali di Brindisi",
+                name: "Devi smaltire un vecchio divano o una lavatrice rotta: come fai gratis?",
+                hint: "Ingombranti e RAEE",
+                options: [
+                    "Li lasci accanto ai mastelli di casa",
+                    "Li porti ai CCR (Sant'Elia o Paradiso) o prenoti il ritiro gratuito al 800.769.797",
+                    "Li butti nel Secco Residuo"
+                ],
+                correctIndex: 1,
+                explanation: "Ottimo! Il ritiro a domicilio di ingombranti e RAEE è GRATUITO chiamando il Numero Verde 800.769.797, oppure puoi portarli ai CCR."
+            }
+        ];
+
+        // Stato applicazione
+        let currentScope = 'scuola';
+        let currentBinFilter = 'tutti';
+        let currentLetter = 'TUTTE';
+        let currentQuizSet = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+        let autoVoiceEnabled = false;
+        let currentModalItem = null;
+        let lastQuizSpokenText = '';
+        let recognition = null;
+        let isListening = false;
+        let preferredItalianVoice = null;
+        let lastRawSpokenQuery = '';
+        let lastReportSummary = '';
+
+        // =========================================================================
+        // MOTORE VOCALE NATURALE (Web Speech API: Sintesi & Riconoscimento)
+        // =========================================================================
+        let speechQueueTimer = null;
+
+        function scoreItalianVoice(v) {
+            const name = (v.name || '').toLowerCase();
+            let score = 0;
+            if (name.includes('natural')) score += 100;
+            if (name.includes('neural')) score += 95;
+            if (name.includes('online')) score += 80;
+            if (name.includes('google italiano')) score += 85;
+            if (name.includes('google')) score += 70;
+            if (name.includes('federica') || name.includes('luca') || name.includes('paola')) score += 75;
+            if (name.includes('alice') || name.includes('elsa') || name.includes('isabella') || name.includes('diego')) score += 65;
+            if (name.includes('premium') || name.includes('enhanced')) score += 60;
+            if (!v.localService) score += 20;
+            if (name.includes('espeak') || name.includes('compact')) score -= 80;
+            return score;
+        }
+
+        function initItalianVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices || voices.length === 0) return;
+
+            const itVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('it'));
+            if (itVoices.length === 0) return;
+
+            itVoices.sort((a, b) => scoreItalianVoice(b) - scoreItalianVoice(a));
+
+            const selectEl = document.getElementById('voice-select');
+            const savedVoiceURI = localStorage.getItem('brindisi_voice_uri');
+
+            if (selectEl) {
+                selectEl.innerHTML = itVoices.map(v => {
+                    const cleanLabel = v.name
+                        .replace(/Microsoft\s+/i, '')
+                        .replace(/Online\s*\(Natural\)\s*-\s*/i, '★ ')
+                        .replace(/Italian\s*\(Italy\)/i, '')
+                        .trim();
+                    return `<option value="${v.voiceURI}">${cleanLabel}</option>`;
+                }).join('');
+
+                if (savedVoiceURI && itVoices.some(v => v.voiceURI === savedVoiceURI)) {
+                    selectEl.value = savedVoiceURI;
+                } else {
+                    selectEl.value = itVoices[0].voiceURI;
+                }
+            }
+
+            const chosenURI = (selectEl && selectEl.value) || savedVoiceURI;
+            preferredItalianVoice = itVoices.find(v => v.voiceURI === chosenURI) || itVoices[0];
+        }
+
+        function onVoiceSelectChange() {
+            const selectEl = document.getElementById('voice-select');
+            if (!selectEl || !('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            preferredItalianVoice = voices.find(v => v.voiceURI === selectEl.value) || preferredItalianVoice;
+            localStorage.setItem('brindisi_voice_uri', selectEl.value);
+            speakText('Ciao! Questa è la nuova voce selezionata.');
+        }
+
+        if ('speechSynthesis' in window) {
+            initItalianVoice();
+            window.speechSynthesis.onvoiceschanged = initItalianVoice;
+        }
+
+        function formatTextForNaturalSpeech(raw) {
+            return raw
+                .replace(/R\.A\.E\.E\./gi, 'raee')
+                .replace(/A–Z/g, 'dalla A alla Z')
+                .replace(/ATTENZIONE:/gi, 'Attenzione!')
+                .replace(/SOLO\s+/g, 'solo ')
+                .replace(/NON\s+/g, 'non ')
+                .replace(/MAI\s+/g, 'mai ')
+                .replace(/\(([^)]+)\)/g, ', $1, ')
+                .replace(/\s*:\s*/g, '. ')
+                .replace(/\s*\/\s*/g, ' oppure ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window) || !text) return;
+            window.speechSynthesis.cancel();
+            if (speechQueueTimer) clearTimeout(speechQueueTimer);
+
+            if (!preferredItalianVoice) initItalianVoice();
+
+            const formatted = formatTextForNaturalSpeech(text);
+            const chunks = formatted
+                .split(/(?<=[.!?])\s+/)
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            let idx = 0;
+            const speakNextChunk = () => {
+                if (idx >= chunks.length) return;
+                const u = new SpeechSynthesisUtterance(chunks[idx]);
+                u.lang = 'it-IT';
+                if (preferredItalianVoice) {
+                    u.voice = preferredItalianVoice;
+                }
+                u.rate = 0.94;
+                u.pitch = 1.0;
+                u.volume = 1.0;
+
+                u.onend = () => {
+                    idx++;
+                    if (idx < chunks.length) {
+                        speechQueueTimer = setTimeout(speakNextChunk, 160);
+                    }
+                };
+                u.onerror = () => {
+                    idx++;
+                };
+                window.speechSynthesis.speak(u);
+            };
+
+            speakNextChunk();
+        }
+
+        function toggleAutoVoice() {
+            autoVoiceEnabled = !autoVoiceEnabled;
+            const btn = document.getElementById('btn-auto-voice');
+            const icon = document.getElementById('auto-voice-icon');
+            if (!btn || !icon) return;
+            btn.setAttribute('aria-pressed', String(autoVoiceEnabled));
+
+            if (autoVoiceEnabled) {
+                btn.classList.add('bg-sky-400', 'text-slate-950', 'border-sky-400');
+                btn.classList.remove('bg-slate-800', 'text-white', 'border-slate-600');
+                icon.className = 'fa-solid fa-volume-high text-slate-950';
+                speakText('Lettura vocale attivata.');
+            } else {
+                btn.classList.remove('bg-sky-400', 'text-slate-950', 'border-sky-400');
+                btn.classList.add('bg-slate-800', 'text-white', 'border-slate-600');
+                icon.className = 'fa-solid fa-volume-xmark text-slate-300';
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        function speakCurrentModal() {
+            if (!currentModalItem) return;
+            const bin = BINS[currentModalItem.bin];
+            const phrase = `${currentModalItem.name} va conferito in ${bin.name}. ${currentModalItem.note}`;
+            speakText(phrase);
+        }
+
+        function speakQuizFeedback() {
+            if (lastQuizSpokenText) {
+                speakText(lastQuizSpokenText);
+            }
+        }
+
+        function cleanSpokenQuery(rawTranscript) {
+            let q = rawTranscript
+                .toLowerCase()
+                .replace(/[?.!,;:"'’]/g, ' ')
+                .trim();
+
+            const stopWords = new Set([
+                'ciao', 'scusa', 'scusami', 'senti', 'dimmi', 'mi', 'di', 'dici', 'puoi', 'potresti',
+                'sapere', 'vorrei', 'voglio', 'chiederti', 'chiedere', 'dove', 'come', 'quando',
+                'potrei', 'posso', 'devo', 'dovrei', 'bisogna', 'occorre', 'va', 'vanno', 'andrebbe',
+                'si', 'butta', 'buttano', 'butto', 'buttare', 'getta', 'gettano', 'getto', 'gettare',
+                'conferisce', 'conferiscono', 'conferisco', 'conferire', 'mette', 'mettono', 'metto', 'mettere',
+                'differenzia', 'differenziano', 'differenziare', 'ricicla', 'riciclano', 'riciclare',
+                'bidone', 'contenitore', 'mastello', 'cestino', 'rifiuto', 'rifiuti', 'cosa', 'che',
+                'il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'uno', 'una', 'l', 'del', 'dello', 'della',
+                'dei', 'degli', 'delle', 'al', 'allo', 'alla', 'ai', 'agli', 'alle', 'nel', 'nello',
+                'nella', 'nei', 'negli', 'nelle', 'in', 'a', 'da', 'per', 'con', 'su', 'tra', 'fra', 'e', 'o'
+            ]);
+
+            const keywords = q
+                .split(/\s+/)
+                .filter(w => w.length > 1 && !stopWords.has(w));
+
+            return keywords.join(' ').trim();
+        }
+
+        function stemItalianWord(word) {
+            let w = word
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+
+            if (w.length > 4) {
+                if (w.endsWith('che') || w.endsWith('chi')) return w.slice(0, -3) + 'c';
+                if (w.endsWith('ghe') || w.endsWith('ghi')) return w.slice(0, -3) + 'g';
+                if (w.endsWith('ie') || w.endsWith('io') || w.endsWith('ia')) return w.slice(0, -2);
+                if (/[aeiou]$/.test(w)) return w.slice(0, -1);
+            }
+            return w;
+        }
+
+        const GENERIC_DESCRIPTOR_WORDS = new Set([
+            'residuo', 'residui', 'avanzo', 'avanzi', 'scarto', 'scarti', 'resto', 'resti',
+            'pezzo', 'pezzi', 'piccolo', 'piccoli', 'piccola', 'piccole', 'grande', 'grandi',
+            'grosso', 'grossi', 'grossa', 'grosse', 'quantita', 'vecchio', 'vecchi', 'vecchia',
+            'rotto', 'rotti', 'rotta', 'rotol', 'usato', 'usati', 'usata', 'usate',
+            'sporco', 'sporchi', 'sporca', 'sporche', 'pulito', 'puliti', 'pulita', 'pulite',
+            'vuoto', 'vuoti', 'vuota', 'vuote', 'esausto', 'esausti', 'esausta', 'esauste',
+            'materiale', 'materiali', 'oggetto', 'oggetti', 'contenitore', 'contenitori', 'imballaggio'
+        ]);
+
+        const SEMANTIC_SYNONYMS = {
+            caffe: ['fondi', 'moka', 'filtro', 'cialda', 'capsule'],
+            fondi: ['caffe', 'moka'],
+            moka: ['caffe', 'caffettiera'],
+            foglie: ['foglia', 'fiore', 'secco', 'giardino', 'ramaglie'],
+            foglia: ['foglie', 'fiore', 'secco', 'giardino'],
+            fazzoletto: ['fazzoletti', 'carta', 'usato'],
+            fazzoletti: ['fazzoletto', 'carta', 'usato'],
+            penna: ['biro', 'pennarello', 'evidenziatore'],
+            penne: ['biro', 'pennarello', 'evidenziatore'],
+            merendina: ['imballaggio', 'plastica', 'sacchetto', 'cartone'],
+            succo: ['brik', 'cartone', 'tetrapak', 'cannuccia'],
+            tetrapak: ['brik', 'cartone', 'succo', 'latte'],
+            scotch: ['nastro', 'adesivo'],
+            lattina: ['alluminio', 'bibita'],
+            stagnola: ['alluminio']
+        };
+
+        function normalizeAccent(str) {
+            return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function scoreItemMatch(item, queryTokens) {
+            if (queryTokens.length === 0) return 1;
+
+            const titleNorm = normalizeAccent(item.name);
+            const keywordsNorm = normalizeAccent(item.keywords);
+            const itemWords = keywordsNorm.split(/[^a-z0-9]+/).filter(Boolean);
+            const itemStems = itemWords.map(stemItalianWord);
+
+            const specificTokens = queryTokens.filter(t => !GENERIC_DESCRIPTOR_WORDS.has(normalizeAccent(t)));
+            const activeTokens = specificTokens.length > 0 ? specificTokens : queryTokens;
+
+            let matchedSpecific = 0;
+            let score = 0;
+
+            for (const rawToken of activeTokens) {
+                const token = normalizeAccent(rawToken);
+                const tStem = stemItalianWord(token);
+                const synonyms = SEMANTIC_SYNONYMS[token] || [];
+
+                const exactInTitle = titleNorm.includes(token);
+                const stemInTitle = titleNorm.split(/[^a-z0-9]+/).some(w => stemItalianWord(w) === tStem);
+                const stemInKeywords = itemStems.some(s => s === tStem || (tStem.length >= 4 && s.startsWith(tStem)));
+                const synonymMatch = synonyms.some(syn => keywordsNorm.includes(syn));
+
+                if (exactInTitle) {
+                    matchedSpecific++;
+                    score += 25;
+                } else if (stemInTitle) {
+                    matchedSpecific++;
+                    score += 20;
+                } else if (stemInKeywords) {
+                    matchedSpecific++;
+                    score += 12;
+                } else if (synonymMatch) {
+                    matchedSpecific++;
+                    score += 8;
+                }
+            }
+
+            for (const rawToken of queryTokens) {
+                const token = normalizeAccent(rawToken);
+                if (GENERIC_DESCRIPTOR_WORDS.has(token) && keywordsNorm.includes(token)) {
+                    score += 3;
+                }
+            }
+
+            if (matchedSpecific === activeTokens.length) {
+                return score + 30;
+            }
+            if (activeTokens.length >= 2 && matchedSpecific >= 1 && score >= 20) {
+                return score;
+            }
+            return 0;
+        }
+
+        function findMatchingItems(rawQuery, scope) {
+            const cleaned = cleanSpokenQuery(rawQuery);
+            const effectiveQuery = cleaned || rawQuery.trim().toLowerCase();
+            const tokens = effectiveQuery.split(/\s+/).filter(Boolean);
+
+            return ITEMS
+                .filter(item => scope === 'tutto' || item.school)
+                .map(item => ({ item, score: scoreItemMatch(item, tokens) }))
+                .filter(entry => entry.score > 0)
+                .sort((a, b) => b.score - a.score)
+                .map(entry => entry.item);
+        }
+
+        function showVoiceStatus(message, isError = false) {
+            const bar = document.getElementById('voice-status-bar');
+            const txt = document.getElementById('voice-status-text');
+            const dot = document.getElementById('voice-status-dot');
+            if (!bar || !txt || !dot) return;
+            bar.classList.remove('hidden', 'bg-blue-50', 'border-blue-400', 'text-blue-950', 'bg-rose-50', 'border-rose-400', 'text-rose-950');
+            if (isError) {
+                bar.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-950');
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0';
+            } else {
+                bar.classList.add('bg-blue-50', 'border-blue-400', 'text-blue-950');
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping shrink-0';
+            }
+            txt.textContent = message;
+        }
+
+        function hideVoiceStatus() {
+            const bar = document.getElementById('voice-status-bar');
+            if (bar) bar.classList.add('hidden');
+        }
+
+        function stopVoiceRecognition() {
+            if (recognition && isListening) {
+                try { recognition.stop(); } catch (e) {}
+            }
+            isListening = false;
+            const btn = document.getElementById('voice-search-btn');
+            const icon = document.getElementById('voice-search-icon');
+            const label = document.getElementById('voice-search-label');
+            if (btn && icon && label) {
+                btn.classList.remove('bg-rose-600', 'border-rose-700', 'animate-pulse');
+                btn.classList.add('bg-blue-700', 'border-blue-800');
+                icon.className = 'fa-solid fa-microphone text-lg';
+                label.textContent = 'Parla';
+            }
+            hideVoiceStatus();
+        }
+
+        function toggleVoiceSearch() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                showVoiceStatus('Il microfono non è supportato su questo browser. Prova con Chrome o Safari.', true);
+                setTimeout(hideVoiceStatus, 4500);
+                return;
+            }
+
+            if (isListening) {
+                stopVoiceRecognition();
+                return;
+            }
+
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+            recognition = new SpeechRec();
+            recognition.lang = 'it-IT';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                isListening = true;
+                const btn = document.getElementById('voice-search-btn');
+                const icon = document.getElementById('voice-search-icon');
+                const label = document.getElementById('voice-search-label');
+                if (btn && icon && label) {
+                    btn.classList.remove('bg-blue-700', 'border-blue-800');
+                    btn.classList.add('bg-rose-600', 'border-rose-700', 'animate-pulse');
+                    icon.className = 'fa-solid fa-microphone-lines text-lg';
+                    label.textContent = 'Ascolto...';
+                }
+                showVoiceStatus('Sto ascoltando... Di\' ad esempio "fazzoletto usato" o "dove butto la lattina"');
+            };
+
+            recognition.onresult = (event) => {
+                const rawSpeech = event.results[0][0].transcript;
+                lastRawSpokenQuery = rawSpeech;
+                const cleaned = cleanSpokenQuery(rawSpeech);
+                stopVoiceRecognition();
+
+                const input = document.getElementById('search-input');
+                if (input) {
+                    input.value = cleaned || rawSpeech;
+                }
+                const clearBtn = document.getElementById('clear-search');
+                if (clearBtn) clearBtn.classList.remove('hidden');
+
+                const queryToUse = input ? input.value : (cleaned || rawSpeech);
+                let matches = findMatchingItems(queryToUse, currentScope);
+
+                if (matches.length === 0 && currentScope === 'scuola') {
+                    setScope('tutto');
+                    matches = findMatchingItems(queryToUse, 'tutto');
+                } else {
+                    renderItems();
+                }
+
+                if (matches.length === 1) {
+                    openModal(matches[0].id);
+                    speakCurrentModal();
+                } else if (matches.length > 1) {
+                    const top = matches[0];
+                    const bin = BINS[top.bin];
+                    speakText(`Per ${queryToUse}, il risultato più adatto è ${top.name}, che va conferito in ${bin.name}. Ho trovato in tutto ${matches.length} voci simili.`);
+                } else {
+                    speakText(`Non ho trovato risultati per ${queryToUse}. Prova a dire solo il nome dell'oggetto.`);
+                }
+            };
+
+            recognition.onerror = (event) => {
+                stopVoiceRecognition();
+                const msg = event.error === 'not-allowed'
+                    ? 'Permesso microfono negato: abilitalo nelle impostazioni del browser.'
+                    : 'Non ho sentito bene, riprova toccando il microfono.';
+                showVoiceStatus(msg, true);
+                setTimeout(hideVoiceStatus, 4000);
+            };
+
+            recognition.onend = () => {
+                if (isListening) stopVoiceRecognition();
+            };
+
+            try {
+                recognition.start();
+            } catch (e) {
+                stopVoiceRecognition();
+            }
+        }
+
+        // =========================================================================
+        // SCHEDA 1: RICICLABOLARIO (RICERCA, FILTRI, INDICE A-Z E MODALE)
+        // =========================================================================
+        function buildCategoryPills() {
+            const container = document.getElementById('category-pills');
+            if (!container) return;
+
+            const allBtnClass = currentBinFilter === 'tutti'
+                ? 'bg-slate-900 text-white border-slate-900'
+                : 'bg-white text-slate-700 border-slate-300 hover:border-slate-500';
+
+            let html = `
+                <button onclick="setBinFilter('tutti')" class="px-3.5 py-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm whitespace-nowrap transition-all shrink-0 ${allBtnClass}">
+                    Tutti
+                </button>
+            `;
+
+            Object.values(BINS).forEach(bin => {
+                const active = currentBinFilter === bin.id;
+                const cls = active
+                    ? bin.pillActive
+                    : 'bg-white text-slate-700 border-slate-300 hover:border-slate-500';
+                html += `
+                    <button onclick="setBinFilter('${bin.id}')" class="px-3.5 py-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm whitespace-nowrap transition-all shrink-0 flex items-center gap-1.5 ${cls}">
+                        <i class="fa-solid ${bin.icon}"></i>
+                        <span>${bin.short}</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function buildAlphaBar() {
+            const bar = document.getElementById('alpha-bar');
+            if (!bar) return;
+
+            const letters = Array.from(new Set(ITEMS.map(item => item.letter))).sort();
+            const allCls = currentLetter === 'TUTTE'
+                ? 'bg-blue-700 text-white border-blue-700'
+                : 'bg-white text-slate-700 border-slate-300 hover:border-blue-500';
+
+            let html = `
+                <button onclick="setLetterFilter('TUTTE')" class="px-2.5 py-1 rounded-lg border font-extrabold text-xs whitespace-nowrap transition shrink-0 ${allCls}">
+                    A–Z
+                </button>
+            `;
+
+            letters.forEach(letter => {
+                const active = currentLetter === letter;
+                const cls = active
+                    ? 'bg-blue-700 text-white border-blue-700'
+                    : 'bg-white text-slate-700 border-slate-300 hover:border-blue-500';
+                html += `
+                    <button onclick="setLetterFilter('${letter}')" class="w-8 h-7 rounded-lg border font-extrabold text-xs flex items-center justify-center transition shrink-0 ${cls}">
+                        ${letter}
+                    </button>
+                `;
+            });
+
+            bar.innerHTML = html;
+        }
+
+        function setScope(scope) {
+            currentScope = scope;
+            const btnScuola = document.getElementById('mode-scuola');
+            const btnTutto = document.getElementById('mode-tutto');
+            const alphaBar = document.getElementById('alpha-bar');
+
+            if (btnScuola && btnTutto && alphaBar) {
+                if (scope === 'scuola') {
+                    btnScuola.className = 'py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-white text-slate-900 shadow-xs';
+                    btnTutto.className = 'py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-2 text-slate-700 hover:text-slate-950';
+                    alphaBar.classList.add('hidden');
+                    currentLetter = 'TUTTE';
+                } else {
+                    btnTutto.className = 'py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-2 bg-white text-slate-900 shadow-xs';
+                    btnScuola.className = 'py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base transition-all flex items-center justify-center gap-2 text-slate-700 hover:text-slate-950';
+                    alphaBar.classList.remove('hidden');
+                    buildAlphaBar();
+                }
+            }
+
+            renderItems();
+        }
+
+        function setBinFilter(binId) {
+            currentBinFilter = binId;
+            buildCategoryPills();
+            renderItems();
+        }
+
+        function setLetterFilter(letter) {
+            currentLetter = letter;
+            buildAlphaBar();
+            renderItems();
+        }
+
+        function handleSearch() {
+            const input = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+            if (!input) return;
+            const hasText = input.value.trim().length > 0;
+            if (clearBtn) clearBtn.classList.toggle('hidden', !hasText);
+            renderItems();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderItems();
+        }
+
+        function resetAllFilters() {
+            const input = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search');
+            if (input) input.value = '';
+            if (clearBtn) clearBtn.classList.add('hidden');
+            currentBinFilter = 'tutti';
+            currentLetter = 'TUTTE';
+            setScope('tutto');
+            buildCategoryPills();
+            buildAlphaBar();
+            renderItems();
+        }
+
+        function renderItems() {
+            const listEl = document.getElementById('items-list');
+            const countEl = document.getElementById('results-count');
+            const noResultsEl = document.getElementById('no-results');
+            const resetBtn = document.getElementById('reset-filters-btn');
+            const searchInput = document.getElementById('search-input');
+
+            if (!listEl || !countEl || !noResultsEl || !searchInput) return;
+
+            const rawQuery = searchInput.value.trim();
+
+            let basePool = rawQuery
+                ? findMatchingItems(rawQuery, currentScope)
+                : ITEMS.filter(item => currentScope === 'tutto' || item.school);
+
+            const filtered = basePool.filter(item => {
+                if (currentBinFilter !== 'tutti' && item.bin !== currentBinFilter) return false;
+                if (currentScope === 'tutto' && currentLetter !== 'TUTTE' && item.letter !== currentLetter) return false;
+                return true;
+            });
+
+            const scopeLabel = currentScope === 'scuola' ? 'Solo Scuola' : 'Riciclabolario A–Z';
+            countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'voce trovata' : 'voci trovate'} • ${scopeLabel}`;
+
+            const hasActiveFilters = rawQuery.length > 0 || currentBinFilter !== 'tutti' || currentLetter !== 'TUTTE';
+            if (resetBtn) resetBtn.classList.toggle('hidden', !hasActiveFilters);
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '';
+                noResultsEl.classList.remove('hidden');
+                return;
+            }
+
+            noResultsEl.classList.add('hidden');
+            listEl.innerHTML = filtered.map(item => {
+                const bin = BINS[item.bin];
+                const schoolTag = (currentScope === 'tutto' && item.school)
+                    ? '<span class="ml-1.5 text-xs" title="Frequente a scuola">🎒</span>'
+                    : '';
+                return `
+                    <button onclick="openModal(${item.id})" class="w-full text-left bg-white hover:bg-slate-50 active:scale-[0.99] p-3.5 rounded-2xl border-2 border-slate-200 hover:border-slate-400 shadow-2xs transition-all flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug break-words">
+                                ${item.name}${schoolTag}
+                            </p>
+                        </div>
+                        <span class="px-2.5 py-1.5 rounded-xl border font-extrabold text-xs whitespace-nowrap shrink-0 flex items-center gap-1.5 ${bin.badge}">
+                            <i class="fa-solid ${bin.icon}"></i>
+                            <span>${bin.short}</span>
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function openModal(itemId) {
+            const item = ITEMS.find(i => i.id === itemId);
+            if (!item) return;
+
+            currentModalItem = item;
+            const bin = BINS[item.bin];
+            const modal = document.getElementById('item-modal');
+            if (!modal) return;
+
+            document.getElementById('modal-header').className = `p-5 flex items-center justify-between gap-3 ${bin.header}`;
+            document.getElementById('modal-icon-box').innerHTML = `<i class="fa-solid ${bin.icon}"></i>`;
+            document.getElementById('modal-bin-name').textContent = bin.name.toUpperCase();
+            document.getElementById('modal-school-badge').classList.toggle('hidden', !item.school);
+            document.getElementById('modal-title').textContent = item.name;
+            document.getElementById('modal-note').textContent = item.note;
+            document.getElementById('modal-tip').textContent = bin.defaultTip;
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            if (autoVoiceEnabled) {
+                speakCurrentModal();
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('item-modal');
+            if (modal) modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            currentModalItem = null;
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'item-modal') {
+                closeModal();
+            }
+        }
+
+        // =========================================================================
+        // NAVIGAZIONE SCHEDE & MODALITÀ TESTO GRANDE (A+)
+        // =========================================================================
+        function switchTab(tabName) {
+            const sections = ['riciclabolario', 'compost', 'quiz', 'etichette', 'info'];
+            sections.forEach(sec => {
+                const el = document.getElementById(`section-${sec}`);
+                if (el) el.classList.toggle('hidden', sec !== tabName);
+            });
+
+            document.querySelectorAll('.nav-desktop-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabName;
+                if (isActive) {
+                    btn.className = 'nav-desktop-btn px-3 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5 bg-amber-400 text-slate-950';
+                } else {
+                    btn.className = 'nav-desktop-btn px-3 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700';
+                }
+            });
+
+            document.querySelectorAll('.nav-mobile-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabName;
+                if (isActive) {
+                    btn.className = 'nav-mobile-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl font-bold text-[11px] transition-all bg-amber-400 text-slate-950';
+                } else {
+                    btn.className = 'nav-mobile-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl font-bold text-[11px] transition-all text-slate-300';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleLargeText() {
+            const htmlEl = document.documentElement;
+            const isLarge = htmlEl.classList.toggle('large-text');
+            const btn = document.getElementById('btn-large-text');
+            if (btn) {
+                btn.setAttribute('aria-pressed', String(isLarge));
+                if (isLarge) {
+                    btn.classList.add('bg-amber-400', 'text-slate-950', 'border-amber-400');
+                    btn.classList.remove('bg-slate-800', 'text-white', 'border-slate-600');
+                } else {
+                    btn.classList.remove('bg-amber-400', 'text-slate-950', 'border-amber-400');
+                    btn.classList.add('bg-slate-800', 'text-white', 'border-slate-600');
+                }
+            }
+        }
+
+        // =========================================================================
+        // MODULO DI SEGNALAZIONE ERRORI / PAROLE MANCANTI (PRECOMPILATO)
+        // =========================================================================
+        function reportCurrentModalItem() {
+            const shownLabel = currentModalItem
+                ? `${currentModalItem.name} (${BINS[currentModalItem.bin].name})`
+                : 'Risultato scheda';
+            closeModal();
+            openFeedbackModal(shownLabel);
+        }
+
+        function openFeedbackModal(shownResultText) {
+            const searchEl = document.getElementById('search-input');
+            const currentSearch = searchEl ? searchEl.value.trim() : '';
+            const prefilledQuery = lastRawSpokenQuery && lastRawSpokenQuery.toLowerCase().includes(currentSearch.toLowerCase())
+                ? lastRawSpokenQuery
+                : (currentSearch || lastRawSpokenQuery || '');
+
+            const isNotFound = !shownResultText || shownResultText.toLowerCase().includes('nessun risultato');
+
+            document.getElementById('fb-query-input').value = prefilledQuery;
+            document.getElementById('fb-shown-input').value = shownResultText || 'Nessun risultato';
+            document.getElementById('fb-error-type').value = isNotFound
+                ? 'Vocabolo / oggetto non trovato'
+                : 'Richiesta non compresa (ha mostrato un altro oggetto)';
+            document.getElementById('fb-notes-input').value = '';
+            document.getElementById('fb-success-box').classList.add('hidden');
+            document.getElementById('fb-fallback-actions').classList.add('hidden');
+            document.getElementById('fb-submit-btn').disabled = false;
+
+            document.getElementById('feedback-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFeedbackModal() {
+            const modal = document.getElementById('feedback-modal');
+            if (modal) modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function closeFeedbackOnBackdrop(event) {
+            if (event.target.id === 'feedback-modal') {
+                closeFeedbackModal();
+            }
+        }
+
+        async function submitFeedbackReport(event) {
+            event.preventDefault();
+            const queryVal = document.getElementById('fb-query-input').value.trim();
+            const shownVal = document.getElementById('fb-shown-input').value.trim();
+            const errorTypeVal = document.getElementById('fb-error-type').value;
+            const notesVal = document.getElementById('fb-notes-input').value.trim();
+
+            lastReportSummary = `Segnalazione Differenzia Brindisi\n- Richiesta: "${queryVal}"\n- Risposta app: ${shownVal}\n- Tipo problema: ${errorTypeVal}${notesVal ? '\n- Chiarimento: ' + notesVal : ''}`;
+
+            try {
+                const saved = JSON.parse(localStorage.getItem('brindisi_reports') || '[]');
+                saved.push({ date: new Date().toISOString(), queryVal, shownVal, errorTypeVal, notesVal });
+                localStorage.setItem('brindisi_reports', JSON.stringify(saved));
+            } catch (e) {}
+
+            const submitBtn = document.getElementById('fb-submit-btn');
+            const successBox = document.getElementById('fb-success-box');
+            const successMsg = document.getElementById('fb-success-msg');
+            const fallbackActions = document.getElementById('fb-fallback-actions');
+
+            submitBtn.disabled = true;
+
+            if (GOOGLE_FORM_CONFIG.enabled && GOOGLE_FORM_CONFIG.formResponseUrl) {
+                try {
+                    const formData = new URLSearchParams();
+                    if (GOOGLE_FORM_CONFIG.entryQuery) formData.append(GOOGLE_FORM_CONFIG.entryQuery, queryVal);
+                    if (GOOGLE_FORM_CONFIG.entryShown) formData.append(GOOGLE_FORM_CONFIG.entryShown, shownVal);
+                    if (GOOGLE_FORM_CONFIG.entryErrorType) formData.append(GOOGLE_FORM_CONFIG.entryErrorType, errorTypeVal);
+                    if (GOOGLE_FORM_CONFIG.entryNotes) formData.append(GOOGLE_FORM_CONFIG.entryNotes, notesVal);
+
+                    await fetch(GOOGLE_FORM_CONFIG.formResponseUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: formData.toString()
+                    });
+
+                    successMsg.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Segnalazione inviata automaticamente su Google Drive! Grazie per il tuo contributo.';
+                    fallbackActions.classList.add('hidden');
+                    successBox.classList.remove('hidden');
+                    setTimeout(closeFeedbackModal, 2200);
+                } catch (err) {
+                    successMsg.innerHTML = '<i class="fa-solid fa-circle-info text-amber-600 mr-1.5"></i>Segnalazione registrata! Puoi copiarla qui sotto se vuoi inviarla al docente.';
+                    fallbackActions.classList.remove('hidden');
+                    successBox.classList.remove('hidden');
+                }
+            } else {
+                successMsg.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Segnalazione registrata! Copia il testo qui sotto se vuoi inviarlo al docente.';
+                fallbackActions.classList.remove('hidden');
+                successBox.classList.remove('hidden');
+            }
+        }
+
+        function copyLastReport() {
+            if (!lastReportSummary) return;
+            const temp = document.createElement('textarea');
+            temp.value = lastReportSummary;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            document.getElementById('fb-success-msg').innerHTML = '<i class="fa-solid fa-check text-emerald-600 mr-1.5"></i>Testo copiato negli appunti!';
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeModal();
+                closeFeedbackModal();
+            }
+        });
+
+        // =========================================================================
+        // SCHEDA 2: INTERAZIONI COMPOSTAGGIO (Semaforo & Pronto Soccorso)
+        // =========================================================================
+        function setCompostLight(light) {
+            const states = {
+                si: { active: 'border-emerald-600 bg-emerald-600 text-white shadow-xs', idle: 'border-emerald-400 bg-emerald-50 text-emerald-950' },
+                ni: { active: 'border-amber-500 bg-amber-500 text-slate-950 shadow-xs', idle: 'border-amber-400 bg-amber-50 text-amber-950' },
+                no: { active: 'border-rose-600 bg-rose-600 text-white shadow-xs', idle: 'border-rose-400 bg-rose-50 text-rose-950' }
+            };
+            ['si', 'ni', 'no'].forEach(k => {
+                const tab = document.getElementById(`compost-tab-${k}`);
+                const panel = document.getElementById(`compost-panel-${k}`);
+                if (!tab || !panel) return;
+                const isSelected = k === light;
+                tab.className = `py-3 px-2 rounded-2xl font-extrabold text-sm sm:text-base border-2 transition-all flex items-center justify-center gap-1.5 ${isSelected ? states[k].active : states[k].idle}`;
+                panel.classList.toggle('hidden', !isSelected);
+            });
+        }
+
+        function toggleCompostFaq(key) {
+            const body = document.getElementById(`faq-body-${key}`);
+            const icon = document.getElementById(`faq-icon-${key}`);
+            if (!body || !icon) return;
+            const isHidden = body.classList.toggle('hidden');
+            icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+
+        // =========================================================================
+        // SCHEDA 3: SFIDA QUIZ (10 DOMANDE CASUALI DA POOL DI 50)
+        // =========================================================================
+        function startQuiz() {
+            const shuffled = [...QUIZ_POOL].sort(() => Math.random() - 0.5);
+            currentQuizSet = shuffled.slice(0, 10);
+            quizIndex = 0;
+            quizScore = 0;
+
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-play').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            quizAnswered = false;
+            const q = currentQuizSet[quizIndex];
+            const total = currentQuizSet.length;
+
+            document.getElementById('quiz-progress-text').textContent = `Domanda ${quizIndex + 1} di ${total}`;
+            document.getElementById('quiz-score-badge').textContent = `Punti: ${quizScore}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((quizIndex + 1) / total) * 100}%`;
+
+            document.getElementById('quiz-item-icon').textContent = q.emoji;
+            document.getElementById('quiz-question-label').textContent = q.label || 'Dove lo conferisci a Brindisi?';
+            document.getElementById('quiz-item-name').textContent = q.name;
+            document.getElementById('quiz-item-hint').textContent = q.hint;
+
+            const binOpts = document.getElementById('quiz-options');
+            const customOpts = document.getElementById('quiz-custom-options');
+
+            if (q.type === 'custom') {
+                binOpts.classList.add('hidden');
+                customOpts.classList.remove('hidden');
+                customOpts.innerHTML = q.options.map((opt, idx) => `
+                    <button onclick="answerCustomQuiz(${idx})" data-cidx="${idx}" class="quiz-custom-btn p-4 rounded-2xl border-2 border-emerald-700 bg-emerald-50 hover:bg-emerald-100 text-slate-900 font-bold text-left transition-all flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-700 text-white font-extrabold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                        <span>${opt}</span>
+                    </button>
+                `).join('');
+            } else {
+                customOpts.classList.add('hidden');
+                binOpts.classList.remove('hidden');
+                document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-35', 'ring-4', 'ring-emerald-600', 'ring-rose-600');
+                });
+            }
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+        }
+
+        function answerCustomQuiz(chosenIndex) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = currentQuizSet[quizIndex];
+            const isCorrect = chosenIndex === q.correctIndex;
+            if (isCorrect) quizScore++;
+
+            document.getElementById('quiz-score-badge').textContent = `Punti: ${quizScore}`;
+
+            document.querySelectorAll('.quiz-custom-btn').forEach(btn => {
+                btn.disabled = true;
+                const idx = parseInt(btn.dataset.cidx, 10);
+                if (idx === q.correctIndex) {
+                    btn.classList.add('ring-4', 'ring-emerald-600');
+                } else if (idx === chosenIndex && !isCorrect) {
+                    btn.classList.add('ring-4', 'ring-rose-600', 'opacity-75');
+                } else {
+                    btn.classList.add('opacity-35');
+                }
+            });
+
+            showQuizFeedback(isCorrect, isCorrect ? 'Esatto! Ottima risposta!' : 'Ops! Non è la risposta giusta.', q.explanation);
+        }
+
+        function answerQuiz(chosenBin) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = currentQuizSet[quizIndex];
+            const isCorrect = chosenBin === q.correct;
+            if (isCorrect) quizScore++;
+
+            document.getElementById('quiz-score-badge').textContent = `Punti: ${quizScore}`;
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                btn.disabled = true;
+                const oc = btn.getAttribute('onclick');
+                if (oc.includes(`'${q.correct}'`)) {
+                    btn.classList.add('ring-4', 'ring-emerald-600');
+                } else if (oc.includes(`'${chosenBin}'`) && !isCorrect) {
+                    btn.classList.add('ring-4', 'ring-rose-600', 'opacity-75');
+                } else {
+                    btn.classList.add('opacity-35');
+                }
+            });
+
+            const title = isCorrect ? `Esatto! Va in ${BINS[q.correct].name}` : `Ops! Va in ${BINS[q.correct].name}`;
+            showQuizFeedback(isCorrect, title, q.explanation);
+        }
+
+        function showQuizFeedback(isCorrect, title, explanation) {
+            const fbBox = document.getElementById('quiz-feedback');
+            const fbIcon = document.getElementById('quiz-fb-icon');
+            const fbTitle = document.getElementById('quiz-fb-title');
+            const fbDesc = document.getElementById('quiz-fb-desc');
+
+            fbBox.className = 'p-4 sm:p-5 rounded-2xl border-2 space-y-3 animate-pop text-left ';
+            if (isCorrect) {
+                fbBox.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-950');
+                fbIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+            } else {
+                fbBox.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-950');
+                fbIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-600"></i>';
+            }
+            fbTitle.textContent = title;
+            fbDesc.textContent = explanation;
+
+            lastQuizSpokenText = `${title}. ${explanation}`;
+            if (autoVoiceEnabled) {
+                speakQuizFeedback();
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.innerHTML = quizIndex === currentQuizSet.length - 1
+                ? 'Vedi il risultato <i class="fa-solid fa-flag-checkered ml-1.5"></i>'
+                : 'Prossima domanda <i class="fa-solid fa-arrow-right ml-1.5"></i>';
+        }
+
+        function nextQuestion() {
+            quizIndex++;
+            if (quizIndex < currentQuizSet.length) {
+                renderQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-play').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            const total = currentQuizSet.length;
+            document.getElementById('result-score').textContent = `${quizScore} / ${total}`;
+
+            const icon = document.getElementById('result-badge-icon');
+            const rank = document.getElementById('result-rank');
+            const msg = document.getElementById('result-message');
+
+            if (quizScore >= 9) {
+                icon.textContent = '🏆';
+                rank.textContent = 'Campioni del Riciclabolario!';
+                msg.textContent = 'Risultato eccezionale! Conoscete alla perfezione anche i tranelli più difficili di Brindisi.';
+            } else if (quizScore >= 6) {
+                icon.textContent = '🌟';
+                rank.textContent = 'Ottima Squadra Green!';
+                msg.textContent = 'Bravissimi! Avete ottime basi: un rapido ripasso nel Riciclabolario e arriverete al 10 su 10.';
+            } else {
+                icon.textContent = '🌱';
+                rank.textContent = 'Esploratori Ecologici in Crescita!';
+                msg.textContent = 'Nessun problema: usate la scheda Riciclabolario per scoprire i piccoli segreti della raccolta a Brindisi e riprovate!';
+            }
+        }
+
+        // Inizializzazione al caricamento
+        window.addEventListener('DOMContentLoaded', () => {
+            buildCategoryPills();
+            buildAlphaBar();
+            renderItems();
+            renderDomesticCalendar();
+        });
+    </script>
+</body>
+</html>
