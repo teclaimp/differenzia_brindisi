@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Differenzia Brindisi - IC Santa Chiara Brindisi</title>
+    <!-- Configurazione Icona App e Schermata Home (Android & iOS) -->
+    <meta name="theme-color" content="#0F172A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Differenzia BR">
+    <link rel="icon" type="image/jpeg" sizes="512x512" href="icona_app.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="icona_app.jpg">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Lexend (alta leggibilità per DSA) -->
@@ -3050,6 +3057,28 @@
             buildAlphaBar();
             renderItems();
             renderDomesticCalendar();
+
+            // Registra dinamicamente il Web App Manifest con percorso assoluto per l'icona su GitHub Pages
+            try {
+                const iconUrl = new URL('icona_app.jpg', window.location.href).href;
+                const startUrl = new URL('./', window.location.href).href;
+                const manifestData = {
+                    name: 'Differenzia Brindisi - IC Santa Chiara',
+                    short_name: 'Differenzia BR',
+                    start_url: startUrl,
+                    display: 'standalone',
+                    background_color: '#FAF9F5',
+                    theme_color: '#0F172A',
+                    icons: [
+                        { src: iconUrl, sizes: '192x192', type: 'image/jpeg', purpose: 'any maskable' },
+                        { src: iconUrl, sizes: '512x512', type: 'image/jpeg', purpose: 'any maskable' }
+                    ]
+                };
+                const manifestLink = document.createElement('link');
+                manifestLink.rel = 'manifest';
+                manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestData));
+                document.head.appendChild(manifestLink);
+            } catch (e) {}
         });
     </script>
 </body>
